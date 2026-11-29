@@ -2,148 +2,169 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>X~Code● Thimbles Detector V24.18</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>X~Code● Thimbles V24.18</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--primary:#00ff88;--primary-dim:#00cc6a;--bg-dark:#0a0a0f;--bg-card:#12121a;--bg-input:#1a1a24;--text:#e0e0e0;--text-dim:#888;--glow:rgba(0,255,136,.4);--accent:#ff6b35}
-body{font-family:'Share Tech Mono',monospace;background:#000;color:var(--text);min-height:100vh;overflow-x:hidden}
+:root{--p:#00ff88;--pd:#00cc6a;--bg:#0a0a0f;--card:#12121a;--in:#1a1a24;--t:#e0e0e0;--dim:#888;--glow:rgba(0,255,136,.4);--bad:#ff5555}
+body{font-family:'Share Tech Mono',monospace;background:#000;color:var(--t);min-height:100vh;overflow-x:hidden}
 .matrix{position:fixed;inset:0;z-index:0;pointer-events:none}
-.app{max-width:600px;margin:0 auto;padding:16px;position:relative;z-index:1}
-.header{text-align:center;padding:24px 16px;margin-bottom:14px;background:linear-gradient(135deg,var(--bg-card),rgba(0,255,136,.06));border:1px solid var(--primary-dim);border-radius:16px;position:relative;overflow:hidden}
-.header::before{content:'';position:absolute;top:0;left:-100%;width:200%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,255,136,.1),transparent);animation:shine 3s ease-in-out infinite}
-@keyframes shine{0%,100%{transform:translateX(-50%)}50%{transform:translateX(50%)}}
-.brand{font-family:Orbitron,sans-serif;font-size:28px;font-weight:900;color:var(--primary);text-shadow:0 0 20px var(--glow),0 0 40px var(--glow);letter-spacing:2px}
-.version-tag{display:inline-block;margin-top:8px;padding:4px 12px;background:rgba(0,255,136,.15);border:1px solid var(--primary-dim);border-radius:20px;font-size:11px;color:var(--primary)}
-@keyframes khFadeLight{0%{background:linear-gradient(105deg,#c6ff00,#7dffb3,#00e5ff)}25%{background:linear-gradient(105deg,#00e5ff,#7db8ff,#c08cff)}50%{background:linear-gradient(105deg,#ff6bcb,#ff9f7a,#ffd166)}75%{background:linear-gradient(105deg,#ffd166,#c6ff00,#7dffb3)}100%{background:linear-gradient(105deg,#c6ff00,#7dffb3,#00e5ff)}}
-.fade-banner{animation:khFadeLight 4.5s ease-in-out infinite;color:#111!important;font-weight:900;border:2px solid #222;border-radius:10px;padding:8px 14px;text-align:center;margin-bottom:12px;font-family:Orbitron,sans-serif;font-size:13px;box-shadow:none!important;text-shadow:none!important}
-.card{background:var(--bg-card);border:1px solid rgba(0,255,136,.22);border-radius:16px;padding:18px;margin-bottom:14px}
-.card h2{font-family:Orbitron,sans-serif;font-size:12px;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
-.status-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;flex-wrap:wrap}
+.app{max-width:560px;margin:0 auto;padding:14px;position:relative;z-index:1}
+
+/* ——— GATE ID ——— */
+#gate{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate.hidden{display:none}
+.gate-box{width:100%;max-width:380px;background:var(--card);border:2px solid var(--p);border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 0 40px rgba(0,255,136,.2)}
+.gate-box h1{font-family:Orbitron,sans-serif;font-size:22px;color:var(--p);text-shadow:0 0 18px var(--glow);margin-bottom:6px}
+.gate-box p{font-size:12px;color:var(--dim);margin-bottom:18px;line-height:1.4}
+.gate-box input{width:100%;padding:14px;background:var(--in);border:2px solid rgba(0,255,136,.35);border-radius:10px;color:var(--t);font-size:16px;font-family:inherit;text-align:center;letter-spacing:1px;margin-bottom:12px}
+.gate-box input:focus{outline:none;border-color:var(--p);box-shadow:0 0 16px var(--glow)}
+.gate-box .err{color:var(--bad);font-size:12px;min-height:18px;margin-bottom:8px}
+.gate-box button{width:100%;padding:14px;border:none;border-radius:10px;background:var(--p);color:#0a0a0f;font-family:Orbitron,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;cursor:pointer}
+.gate-box button:hover{background:#00ffaa;box-shadow:0 0 22px var(--glow)}
+
+/* ——— MAIN ——— */
+#main{display:none}
+#main.show{display:block}
+.header{text-align:center;padding:18px;margin-bottom:12px;background:linear-gradient(135deg,var(--card),rgba(0,255,136,.06));border:1px solid var(--pd);border-radius:14px}
+.brand{font-family:Orbitron,sans-serif;font-size:24px;font-weight:900;color:var(--p);text-shadow:0 0 18px var(--glow)}
+.tag{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid var(--pd);border-radius:14px;font-size:10px;color:var(--p);background:rgba(0,255,136,.12)}
+
+@keyframes fadeL{0%{background:linear-gradient(105deg,#c6ff00,#7dffb3,#00e5ff)}25%{background:linear-gradient(105deg,#00e5ff,#7db8ff,#c08cff)}50%{background:linear-gradient(105deg,#ff6bcb,#ff9f7a,#ffd166)}75%{background:linear-gradient(105deg,#ffd166,#c6ff00,#7dffb3)}100%{background:linear-gradient(105deg,#c6ff00,#7dffb3,#00e5ff)}}
+.banner{animation:fadeL 4.5s ease-in-out infinite;color:#111;font-weight:900;border:2px solid #222;border-radius:10px;padding:8px 12px;text-align:center;margin-bottom:12px;font-family:Orbitron,sans-serif;font-size:12px}
+
+.card{background:var(--card);border:1px solid rgba(0,255,136,.22);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-family:Orbitron,sans-serif;font-size:11px;color:var(--p);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+
+.status{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;flex-wrap:wrap}
 .dot{width:11px;height:11px;border-radius:50%;background:#ff6b35;flex-shrink:0}
-.dot.on{background:var(--primary);box-shadow:0 0 12px var(--primary);animation:pulse 1.5s ease-in-out infinite}
-.dot.spin{background:#ffcc00;box-shadow:0 0 12px #ffcc00;animation:pulse .4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.15)}}
-.input-field{width:100%;padding:12px 14px;background:var(--bg-input);border:2px solid rgba(0,255,136,.3);border-radius:10px;color:var(--text);font-family:inherit;font-size:14px;margin-bottom:10px}
-.input-field:focus{outline:none;border-color:var(--primary);box-shadow:0 0 16px var(--glow)}
-textarea.input-field{min-height:100px;resize:vertical;font-size:11px;line-height:1.4}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.btn{flex:1;min-width:100px;padding:12px 10px;border:2px solid var(--primary);border-radius:10px;font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:.2s}
-.btn-primary{background:var(--primary);color:#0a0a0f}
-.btn-primary:hover{background:#00ffaa;box-shadow:0 0 20px var(--glow)}
-.btn-secondary{background:transparent;color:var(--primary)}
-.btn-secondary:hover{background:rgba(0,255,136,.1)}
-.btn-danger{border-color:#ff5555;color:#ff8888;background:transparent}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.pred-box{text-align:center;border:2px solid var(--primary);box-shadow:0 0 32px rgba(0,255,136,.15);padding:28px 16px;position:relative;overflow:hidden}
-.pred-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--primary),transparent)}
-.pred-title{font-family:Orbitron,sans-serif;font-size:12px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
-.pred-display{position:relative;width:160px;height:160px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;border:3px solid rgba(0,255,136,.28);border-radius:50%;animation:ringPulse 2s ease-in-out infinite}
-.ring:nth-child(1){width:100%;height:100%}
-.ring:nth-child(2){width:82%;height:82%;animation-delay:.3s}
-.ring:nth-child(3){width:64%;height:64%;animation-delay:.6s}
-@keyframes ringPulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.85;transform:scale(1.04)}}
-.pred-value{font-family:Orbitron,sans-serif;font-size:68px;font-weight:900;color:var(--primary);text-shadow:0 0 28px var(--glow),0 0 50px var(--glow);z-index:2;position:relative}
-.pred-value.scanning{animation:scanPulse .8s ease-in-out infinite}
-@keyframes scanPulse{0%,100%{opacity:.45}50%{opacity:1}}
-.pred-label{font-size:15px;color:var(--text);margin-bottom:4px}
-.pred-sub{font-size:11px;color:var(--text-dim)}
-.mini{margin-top:14px;padding:10px 12px;background:rgba(0,0,0,.72);border:1px solid #445544;border-radius:8px;font-size:12px;font-weight:700;line-height:1.5;box-shadow:none!important}
-.cups{display:flex;justify-content:center;gap:28px;margin:20px 0 8px}
-.cup{display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s}
-.cup-icon{width:58px;height:76px;background:linear-gradient(145deg,#8B4513,#A0522D);border-radius:28px 28px 14px 14px;position:relative;box-shadow:0 8px 18px rgba(0,0,0,.45);transition:.2s}
-.cup-icon::before{content:'';position:absolute;top:5px;left:50%;transform:translateX(-50%);width:38px;height:38px;background:radial-gradient(circle,#D2691E,#8B4513);border-radius:50% 50% 0 0}
-.cup.active .cup-icon{border:2px solid var(--primary);box-shadow:0 0 26px var(--primary),0 8px 18px rgba(0,0,0,.4)}
-.cup.active .cup-icon::after{content:'';position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:20px;height:20px;background:radial-gradient(circle,#FFD700,#FFA500);border-radius:50%;box-shadow:0 0 14px #FFD700;animation:ballGlow 1s ease-in-out infinite alternate}
-@keyframes ballGlow{from{box-shadow:0 0 10px #FFD700}to{box-shadow:0 0 22px #FFD700,0 0 32px #FFA500}}
-.cup.lose .cup-icon{background:linear-gradient(145deg,#5a1a1a,#8a3030);border:2px solid #ff4444;opacity:.78;transform:scale(.94)}
-.cup-num{font-family:Orbitron,sans-serif;font-size:12px;font-weight:700;color:var(--text-dim)}
-.cup.active .cup-num{color:var(--primary)}
-.cup.lose .cup-num{color:#ff6666}
-.stats{display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:8px}
-.stat-v{font-family:Orbitron,sans-serif;font-size:20px;font-weight:700;color:var(--primary)}
-.stat-l{font-size:10px;color:var(--text-dim);text-transform:uppercase;margin-top:3px;letter-spacing:1px}
-.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.live-item{text-align:center;padding:8px;background:rgba(0,0,0,.35);border-radius:8px;border:1px solid rgba(0,255,136,.12)}
-.live-v{font-family:Orbitron,sans-serif;font-size:14px;color:var(--primary);font-weight:700}
-.live-l{font-size:9px;color:var(--text-dim);text-transform:uppercase;margin-top:2px}
-.history{display:flex;flex-wrap:wrap;gap:6px}
-.history span{padding:4px 9px;border-radius:6px;font-size:11px;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25)}
-.history span.w{border-color:var(--primary);color:var(--primary)}
-.history span.trc{border-color:#6688ff;color:#aaccff}
-.log{max-height:150px;overflow:auto;font-size:11px;background:#0a0a0f;border-radius:8px;padding:8px;border:1px solid #222}
-.log div{margin-bottom:3px;color:#9a9}
+.dot.on{background:var(--p);box-shadow:0 0 12px var(--p)}
+.dot.wait{background:#ffcc00;box-shadow:0 0 10px #ffcc00;animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.spin{width:16px;height:16px;border:2px solid #333;border-top-color:#c6ff00;border-radius:50%;display:none}
+.spin.on{display:inline-block;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+.btn{width:100%;padding:14px;border-radius:12px;font-family:Orbitron,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;border:2px solid var(--p);margin-bottom:8px;transition:.2s}
+.btn-scan{background:var(--p);color:#0a0a0f}
+.btn-scan:hover{background:#00ffaa;box-shadow:0 0 24px var(--glow)}
+.btn-scan:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-next{background:transparent;color:var(--p)}
+.btn-next:hover{background:rgba(0,255,136,.12)}
+.btn-next.ready{background:rgba(0,255,136,.15);border-color:#c6ff00;color:#c6ff00;box-shadow:0 0 18px rgba(198,255,0,.25)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+.btn-stop{border-color:#ff5555;color:#ff8888;background:transparent}
+.hint{font-size:11px;color:var(--dim);line-height:1.4;margin-top:4px;text-align:center}
+
+.pred{text-align:center;border:2px solid var(--p);box-shadow:0 0 28px rgba(0,255,136,.14);padding:22px 14px}
+.pred-title{font-family:Orbitron,sans-serif;font-size:11px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.rings{position:relative;width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;border:3px solid rgba(0,255,136,.28);border-radius:50%;animation:rp 2s ease-in-out infinite}
+.ring:nth-child(1){inset:0}.ring:nth-child(2){inset:12%;animation-delay:.3s}.ring:nth-child(3){inset:24%;animation-delay:.6s}
+@keyframes rp{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.85;transform:scale(1.04)}}
+.pval{font-family:Orbitron,sans-serif;font-size:60px;font-weight:900;color:var(--p);text-shadow:0 0 24px var(--glow);z-index:2;position:relative}
+.pval.scan{animation:sp .7s ease-in-out infinite}
+@keyframes sp{50%{opacity:.4}}
+.plabel{font-size:14px;margin-bottom:2px}
+.psub{font-size:11px;color:var(--dim)}
+.cups{display:flex;justify-content:center;gap:24px;margin:16px 0 8px}
+.cup{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cicon{width:52px;height:68px;background:linear-gradient(145deg,#8B4513,#A0522D);border-radius:26px 26px 12px 12px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.4);transition:.2s}
+.cicon::before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:34px;height:34px;background:radial-gradient(circle,#D2691E,#8B4513);border-radius:50% 50% 0 0}
+.cup.on .cicon{border:2px solid var(--p);box-shadow:0 0 22px var(--p)}
+.cup.on .cicon::after{content:'';position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:radial-gradient(circle,#FFD700,#FFA500);border-radius:50%;box-shadow:0 0 12px #FFD700}
+.cup.off .cicon{background:linear-gradient(145deg,#5a1a1a,#8a3030);border:2px solid #ff4444;opacity:.78;transform:scale(.94)}
+.cnum{font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;color:var(--dim)}
+.cup.on .cnum{color:var(--p)}.cup.off .cnum{color:#ff6666}
+.mini{margin-top:12px;padding:9px 11px;background:rgba(0,0,0,.72);border:1px solid #445544;border-radius:8px;font-size:12px;font-weight:700;line-height:1.45}
+
+.stats{display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:6px}
+.sv{font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:var(--p)}
+.sl{font-size:9px;color:var(--dim);text-transform:uppercase;margin-top:2px}
+.hist{display:flex;flex-wrap:wrap;gap:5px}
+.hist span{padding:3px 8px;border-radius:5px;font-size:11px;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);color:var(--p)}
+.log{max-height:120px;overflow:auto;font-size:11px;background:#0a0a0f;border-radius:8px;padding:8px;border:1px solid #222}
+.log div{margin-bottom:2px;color:#9a9}
 .log .ok{color:#00ff88}.log .err{color:#ff6666}.log .info{color:#88aaff}.log .scan{color:#ffcc00}
-.spinner{width:18px;height:18px;border:2.5px solid #333;border-top-color:#c6ff00;border-right-color:#00e5ff;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:6px}
-.spinner.on{animation:spin .85s linear infinite}
-.spinner.off{opacity:.4;border-top-color:#555;border-right-color:#555}
-@keyframes spin{to{transform:rotate(360deg)}}
+
+.alert-jouer{display:none;align-items:center;justify-content:center;gap:8px;padding:10px;background:rgba(255,0,0,.12);border:2px solid #ff3333;border-radius:10px;margin-bottom:10px;animation:jp .8s ease-in-out infinite}
+.alert-jouer.show{display:flex}
+@keyframes jp{50%{box-shadow:0 0 22px rgba(255,0,0,.45)}}
+.alert-jouer span{font-family:Orbitron,sans-serif;font-size:13px;font-weight:700;color:#ff3333;letter-spacing:2px}
 </style>
 </head>
 <body>
 <div class="matrix" id="matrix"></div>
-<div class="app">
+
+<!-- GATE : ID obligatoire -->
+<div id="gate">
+  <div class="gate-box">
+    <h1>X~Code●</h1>
+    <p>Entrez l’ID du compte de jeu pour déverrouiller le système.<br>Vous devez être connecté sur ce compte sur le site.</p>
+    <input id="gateId" type="text" inputmode="numeric" placeholder="Account ID" autocomplete="off" />
+    <div class="err" id="gateErr"></div>
+    <button id="gateBtn">Valider &amp; ouvrir</button>
+  </div>
+</div>
+
+<div class="app" id="main">
   <div class="header">
     <div class="brand">X~Code●</div>
-    <div class="version-tag">Thimbles Detector · V24.18 · moteur injecteur</div>
+    <div class="tag">Thimbles · V24.18 · ID verrouillé</div>
   </div>
-
-  <div class="fade-banner" id="mainBanner">X~Code THIMBLES AI V24.18 | ID: — | R: 0</div>
+  <div class="banner" id="banner">X~Code V24.18 | ID: — | R: 0 | SCAN OFF</div>
 
   <div class="card">
-    <h2>Alimentation données serveur</h2>
-    <div class="status-row">
-      <span class="spinner off" id="spin"></span>
-      <span class="dot" id="liveDot"></span>
-      <span id="liveStatus">En attente MakeAction / Scan_intim / postMessage</span>
+    <h2>Connexion scan</h2>
+    <div class="status">
+      <span class="spin" id="spin"></span>
+      <span class="dot" id="dot"></span>
+      <span id="statusText">Appuyez sur SCAN (soyez dans le jeu Thimbles)</span>
     </div>
-    <input class="input-field" id="accountId" placeholder="Account ID (auto si AI dans le JSON)" />
-    <textarea class="input-field" id="jsonPaste" placeholder="Colle body MakeAction OU export Scan_intim JSON complet&#10;ex: {&quot;SB&quot;:2,&quot;CF&quot;:1.45,&quot;SW&quot;:870,&quot;RS&quot;:{&quot;GM&quot;:{&quot;GFI&quot;:2,&quot;TRC&quot;:[0,1,1]}},&quot;AI&quot;:1460363481}"></textarea>
-    <div class="btn-row">
-      <button class="btn btn-primary" id="btnIngest">Ingérer</button>
-      <button class="btn btn-secondary" id="btnPredict">Next prédiction</button>
-      <button class="btn btn-secondary" id="btnDemo">Démo TRC</button>
-      <button class="btn btn-danger" id="btnReset">Reset</button>
-    </div>
+    <button class="btn btn-scan" id="btnScan">SCAN — connecter</button>
+    <button class="btn btn-stop" id="btnStop" style="display:none">STOP scan</button>
+    <p class="hint">Restez sur la page Thimbles du site pendant le scan. L’injecteur X~Code ou le collage MakeAction alimente les résultats.</p>
   </div>
 
-  <div class="card pred-box">
-    <div class="pred-title">Next prédiction</div>
-    <div class="pred-display">
+  <div class="card pred">
+    <div class="alert-jouer" id="jouerAlert"><span>CHOIX — NEXT GAME</span></div>
+    <div class="pred-title">Signal / Next prédiction</div>
+    <div class="rings">
       <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-      <div class="pred-value" id="predValue">—</div>
+      <div class="pval" id="pval">—</div>
     </div>
-    <div class="pred-label" id="predLabel">En attente de données</div>
-    <div class="pred-sub" id="predSub">Apprend uniquement MakeAction · RS.GM.TRC · ignore MakeBet</div>
-    <div class="cups" id="cups">
-      <div class="cup" data-i="0"><div class="cup-icon"></div><div class="cup-num">0 · GAUCHE</div></div>
-      <div class="cup" data-i="1"><div class="cup-icon"></div><div class="cup-num">1 · CENTRE</div></div>
-      <div class="cup" data-i="2"><div class="cup-icon"></div><div class="cup-num">2 · DROITE</div></div>
+    <div class="plabel" id="plabel">En attente du SCAN</div>
+    <div class="psub" id="psub">Après SCAN → jouez · au moment du choix appuyez NEXT GAME</div>
+    <div class="cups">
+      <div class="cup" data-i="0"><div class="cicon"></div><div class="cnum">0 GAUCHE</div></div>
+      <div class="cup" data-i="1"><div class="cicon"></div><div class="cnum">1 CENTRE</div></div>
+      <div class="cup" data-i="2"><div class="cicon"></div><div class="cnum">2 DROITE</div></div>
     </div>
-    <div class="mini" id="miniBanner">Case — | —% | mode — | R:0</div>
+    <div class="mini" id="mini">Case — | —% | mode — | R:0</div>
+    <button class="btn btn-next" id="btnNext" disabled style="margin-top:12px">NEXT GAME — recevoir le signal</button>
+    <p class="hint" id="autoHint">Mode auto : si un MakeAction arrive, la prédiction se met à jour seule.</p>
   </div>
 
   <div class="card">
     <div class="stats">
-      <div><div class="stat-v" id="statR">0</div><div class="stat-l">Rounds</div></div>
-      <div><div class="stat-v" id="statPct">—%</div><div class="stat-l">Confiance</div></div>
-      <div><div class="stat-v" id="statMode">—</div><div class="stat-l">Mode</div></div>
-      <div><div class="stat-v" id="statAI">—</div><div class="stat-l">Account</div></div>
-    </div>
-    <div class="live-grid">
-      <div class="live-item"><div class="live-v" id="lvLast">—</div><div class="live-l">Dernier TRC</div></div>
-      <div class="live-item"><div class="live-v" id="lvCF">—</div><div class="live-l">Last CF</div></div>
-      <div class="live-item"><div class="live-v" id="lvSW">—</div><div class="live-l">Last SW</div></div>
+      <div><div class="sv" id="sR">0</div><div class="sl">Rounds</div></div>
+      <div><div class="sv" id="sPct">—%</div><div class="sl">Confiance</div></div>
+      <div><div class="sv" id="sMode">—</div><div class="sl">Mode</div></div>
+      <div><div class="sv" id="sAI">—</div><div class="sl">Account</div></div>
     </div>
   </div>
 
   <div class="card">
-    <h2>Historique (cases gagnantes)</h2>
-    <div class="history" id="history"><span style="color:var(--text-dim)">Aucun résultat</span></div>
+    <h2>Coller MakeAction (optionnel)</h2>
+    <textarea id="paste" style="width:100%;min-height:70px;background:var(--in);border:1px solid rgba(0,255,136,.3);border-radius:8px;color:var(--t);font-size:11px;padding:8px;font-family:inherit;margin-bottom:8px" placeholder='Body MakeAction JSON si pas d’injecteur…'></textarea>
+    <button class="btn btn-next" id="btnPaste" style="margin:0">Ingérer JSON</button>
   </div>
 
+  <div class="card">
+    <h2>Historique</h2>
+    <div class="hist" id="hist"><span style="color:var(--dim);border:none;background:none">—</span></div>
+  </div>
   <div class="card">
     <h2>Console</h2>
     <div class="log" id="log"></div>
@@ -152,310 +173,260 @@ textarea.input-field{min-height:100px;resize:vertical;font-size:11px;line-height
 
 <script>
 (function(){
-  /** Moteur = propriétés V24.18 injecteur **/
+  const ALLOWED_ID = '1460363481';
+
+  // ——— V24.18 engine ———
   const model = {
-    rounds: 0,
-    cupHistory: [],
-    modeStats: {0:[0,0,0],1:[0,0,0],2:[0,0,0]},
-    performance: {
-      freq:{win:0,total:0},
-      rec:{win:0,total:0},
-      markov1:{win:0,total:0},
-      markov2:{win:0,total:0}
-    }
+    rounds:0, cupHistory:[],
+    modeStats:{0:[0,0,0],1:[0,0,0],2:[0,0,0]},
+    performance:{freq:{win:0,total:0},rec:{win:0,total:0},markov1:{win:0,total:0},markov2:{win:0,total:0}}
   };
-  let accountId = '—';
-  let currentMode = 0;
-  let lastPrediction = null;
-  let lastConfidence = 0;
-  let lastMeta = {trc:null,cf:null,sw:null,gfi:null};
+  let accountId='—', currentMode=0, lastPrediction=null, lastConfidence=0;
+  let scanning=false, autoNext=true;
 
   try{
-    const s = JSON.parse(localStorage.getItem('xcode_det_v2418')||'null');
+    const s=JSON.parse(localStorage.getItem('xcode_gate_v2418')||'null');
     if(s&&s.model) Object.assign(model,s.model);
-    if(s&&s.accountId) accountId = s.accountId;
   }catch(e){}
 
-  function save(){
-    try{ localStorage.setItem('xcode_det_v2418', JSON.stringify({model,accountId})); }catch(e){}
-  }
+  function save(){ try{ localStorage.setItem('xcode_gate_v2418',JSON.stringify({model,accountId})); }catch(e){} }
 
-  function setSpin(on){
-    const el=document.getElementById('spin');
-    el.classList.toggle('on',!!on);
-    el.classList.toggle('off',!on);
-    document.getElementById('liveDot').classList.toggle('spin',!!on);
-  }
-
-  function log(msg,type){
+  function log(m,t){
     const el=document.getElementById('log');
-    const d=document.createElement('div');
-    d.className=type||'';
-    d.textContent='['+new Date().toLocaleTimeString()+'] '+msg;
-    el.prepend(d);
+    const d=document.createElement('div'); d.className=t||'';
+    d.textContent='['+new Date().toLocaleTimeString()+'] '+m; el.prepend(d);
   }
+  function setSpin(on){ document.getElementById('spin').classList.toggle('on',!!on); }
 
-  // ——— extract MakeAction only (V24.18) ———
-  function extractPayload(data, url){
+  function extractPayload(data,url){
     if(!data||typeof data!=='object') return null;
     const u=(url||'').toLowerCase();
-    if(u.includes('makebet')||u.includes('make-bet')) return null;
-    if(u && u.includes('games-thimbles') && !u.includes('makeaction') && !u.includes('make-action') && !u.includes('getactivegame')) return null;
-
-    const gm = data.RS && data.RS.GM ? data.RS.GM : null;
-    const trc = (gm&&Array.isArray(gm.TRC)?gm.TRC:null)
-             || (Array.isArray(data.TRC)?data.TRC:null)
-             || (data.RS&&Array.isArray(data.RS.TRC)?data.RS.TRC:null);
+    if(u.includes('makebet')) return null;
+    const gm=data.RS&&data.RS.GM?data.RS.GM:null;
+    const trc=(gm&&Array.isArray(gm.TRC)?gm.TRC:null)||(Array.isArray(data.TRC)?data.TRC:null);
     if(!Array.isArray(trc)||trc.length<3) return null;
-    const norm = trc.map(v=>(v===1||v===true||v==='1')?1:0);
-    const gfi = (gm&&gm.GFI!=null)?Number(gm.GFI):(data.GFI!=null?Number(data.GFI):0);
-    const ai = data.AI!=null?String(data.AI):(data.accountId!=null?String(data.accountId):null);
-    return {trc:norm,gfi:gfi,ai:ai,cf:data.CF,sw:data.SW,bs:data.BS,sb:data.SB};
+    return {
+      trc:trc.map(v=>(v===1||v===true||v==='1')?1:0),
+      gfi:(gm&&gm.GFI!=null)?Number(gm.GFI):(data.GFI!=null?Number(data.GFI):0),
+      ai:data.AI!=null?String(data.AI):null,
+      cf:data.CF, sw:data.SW
+    };
   }
 
-  function frequencyModel(){
-    const stats=model.modeStats[currentMode]||[0,0,0];
-    const t=stats.reduce((a,b)=>a+b,0)||1;
-    return stats.map(c=>c/t);
-  }
-  function recencyModel(){
-    const h=model.cupHistory.slice(-30);
-    const w=[0,0,0];
-    h.forEach((c,i)=>{w[c]+=(i+1);});
-    const t=w.reduce((a,b)=>a+b,0)||1;
-    return w.map(x=>x/t);
-  }
+  function frequencyModel(){ const s=model.modeStats[currentMode]||[0,0,0]; const t=s.reduce((a,b)=>a+b,0)||1; return s.map(c=>c/t); }
+  function recencyModel(){ const h=model.cupHistory.slice(-30); const w=[0,0,0]; h.forEach((c,i)=>w[c]+=i+1); const t=w.reduce((a,b)=>a+b,0)||1; return w.map(x=>x/t); }
   function markovModel(){
-    const h=model.cupHistory;
-    if(h.length<2) return [1/3,1/3,1/3];
-    const last=h[h.length-1];
-    const tr=[[0,0,0],[0,0,0],[0,0,0]];
-    for(let i=1;i<h.length;i++) tr[h[i-1]][h[i]]++;
-    const row=tr[last];
-    const t=row.reduce((a,b)=>a+b,0)||1;
-    return row.map(x=>x/t);
+    const h=model.cupHistory; if(h.length<2) return [1/3,1/3,1/3];
+    const tr=[[0,0,0],[0,0,0],[0,0,0]]; for(let i=1;i<h.length;i++) tr[h[i-1]][h[i]]++;
+    const row=tr[h[h.length-1]]; const t=row.reduce((a,b)=>a+b,0)||1; return row.map(x=>x/t);
   }
   function markov2Model(){
-    const h=model.cupHistory;
-    if(h.length<3) return markovModel();
-    const key=h[h.length-2]+','+h[h.length-1];
-    const map={};
-    for(let i=2;i<h.length;i++){
-      const k=h[i-2]+','+h[i-1];
-      if(!map[k]) map[k]=[0,0,0];
-      map[k][h[i]]++;
-    }
-    const row=map[key]||[1,1,1];
-    const t=row.reduce((a,b)=>a+b,0)||1;
-    return row.map(x=>x/t);
+    const h=model.cupHistory; if(h.length<3) return markovModel();
+    const key=h[h.length-2]+','+h[h.length-1]; const map={};
+    for(let i=2;i<h.length;i++){ const k=h[i-2]+','+h[i-1]; if(!map[k]) map[k]=[0,0,0]; map[k][h[i]]++; }
+    const row=map[key]||[1,1,1]; const t=row.reduce((a,b)=>a+b,0)||1; return row.map(x=>x/t);
   }
-
   function predict(){
     const models={freq:frequencyModel(),rec:recencyModel(),markov1:markovModel(),markov2:markov2Model()};
-    const scores=[0,0,0];
-    let wsum=0;
-    for(const key of Object.keys(models)){
-      const p=model.performance[key];
-      const acc=p.total>0?(p.win/p.total):0.33;
-      const w=0.15+acc;
-      wsum+=w;
-      models[key].forEach((v,i)=>scores[i]+=v*w);
+    const scores=[0,0,0]; let wsum=0;
+    for(const k of Object.keys(models)){
+      const p=model.performance[k]; const acc=p.total>0?p.win/p.total:0.33; const w=0.15+acc; wsum+=w;
+      models[k].forEach((v,i)=>scores[i]+=v*w);
     }
     const norm=scores.map(s=>s/(wsum||1));
-    let best=0;
-    for(let i=1;i<3;i++) if(norm[i]>norm[best]) best=i;
-    lastConfidence=Math.min(0.95, 0.34+norm[best]*0.6+Math.min(model.rounds,40)*0.005);
+    let best=0; for(let i=1;i<3;i++) if(norm[i]>norm[best]) best=i;
+    lastConfidence=Math.min(0.95,0.34+norm[best]*0.6+Math.min(model.rounds,40)*0.005);
     return best;
   }
-
   function learn(trc,gfi){
-    if(!Array.isArray(trc)||trc.length<3) return;
-    currentMode=gfi||0;
-    model.rounds++;
+    currentMode=gfi||0; model.rounds++;
     if(!model.modeStats[currentMode]) model.modeStats[currentMode]=[0,0,0];
     const winners=[];
-    trc.forEach((v,i)=>{
-      if(v===1){ model.modeStats[currentMode][i]++; model.cupHistory.push(i); winners.push(i); }
-    });
-    if(winners.length && lastPrediction!==null){
+    trc.forEach((v,i)=>{ if(v===1){ model.modeStats[currentMode][i]++; model.cupHistory.push(i); winners.push(i);} });
+    if(winners.length&&lastPrediction!==null){
       const models={freq:frequencyModel(),rec:recencyModel(),markov1:markovModel(),markov2:markov2Model()};
-      for(const key of Object.keys(models)){
-        const pred=models[key].indexOf(Math.max(...models[key]));
-        model.performance[key].total++;
-        if(winners.indexOf(pred)!==-1) model.performance[key].win++;
+      for(const k of Object.keys(models)){
+        const pred=models[k].indexOf(Math.max(...models[k]));
+        model.performance[k].total++;
+        if(winners.indexOf(pred)!==-1) model.performance[k].win++;
       }
     }
     if(model.cupHistory.length>500) model.cupHistory=model.cupHistory.slice(-500);
     save();
   }
 
-  function showPrediction(idx){
+  function showPred(idx){
     lastPrediction=idx;
-    const pv=document.getElementById('predValue');
-    pv.classList.remove('scanning');
-    pv.textContent=idx;
+    const pv=document.getElementById('pval');
+    pv.classList.remove('scan'); pv.textContent=idx;
     const names=['GAUCHE','CENTRE','DROITE'];
-    document.getElementById('predLabel').textContent='Case '+idx+' · '+names[idx];
-    document.getElementById('predSub').textContent='Next prédiction · confiance '+(lastConfidence*100).toFixed(1)+'% · mode '+(currentMode===2?'2 billes':currentMode===1?'1 bille':currentMode);
+    document.getElementById('plabel').textContent='Case '+idx+' · '+names[idx];
+    document.getElementById('psub').textContent='Signal prêt · '+(lastConfidence*100).toFixed(1)+'% · '+(currentMode===2?'2 billes':currentMode===1?'1 bille':'mode '+currentMode);
     document.querySelectorAll('.cup').forEach(c=>{
-      const i=+c.dataset.i;
-      c.classList.remove('active','lose');
-      if(i===idx) c.classList.add('active'); else c.classList.add('lose');
+      const i=+c.dataset.i; c.classList.remove('on','off');
+      if(i===idx) c.classList.add('on'); else c.classList.add('off');
     });
+    document.getElementById('jouerAlert').classList.remove('show');
     updateUI();
   }
 
   function updateUI(extra){
     const pct=(lastConfidence*100).toFixed(1);
-    const modeTxt=currentMode===2?'2 billes':(currentMode===1?'1 bille':'mode '+currentMode);
-    const predTxt=lastPrediction===null?'—':String(lastPrediction);
-    document.getElementById('mainBanner').textContent='X~Code THIMBLES AI V24.18 | ID: '+accountId+' | R: '+model.rounds;
-    document.getElementById('miniBanner').innerHTML=
-      '<span style="color:#c6ff00">Case '+predTxt+'</span> · <span style="color:#c6ff00">'+pct+'%</span> · '+
-      '<span style="color:#9cf">'+modeTxt+'</span> · R:'+model.rounds+
-      (extra?('<br><span style="color:#aaa;font-size:11px">'+extra+'</span>'):'');
-    document.getElementById('statR').textContent=model.rounds;
-    document.getElementById('statPct').textContent=pct+'%';
-    document.getElementById('statMode').textContent=modeTxt;
-    document.getElementById('statAI').textContent=accountId;
-    document.getElementById('lvLast').textContent=lastMeta.trc?('['+lastMeta.trc.join(',')+']'):'—';
-    document.getElementById('lvCF').textContent=lastMeta.cf!=null?lastMeta.cf:'—';
-    document.getElementById('lvSW').textContent=lastMeta.sw!=null?lastMeta.sw:'—';
-    const h=document.getElementById('history');
-    if(!model.cupHistory.length){ h.innerHTML='<span style="color:var(--text-dim)">Aucun résultat</span>'; return; }
-    h.innerHTML=model.cupHistory.slice(-28).reverse().map(c=>'<span class="w">'+c+'</span>').join('');
+    const mode=currentMode===2?'2 billes':currentMode===1?'1 bille':'—';
+    const pred=lastPrediction===null?'—':String(lastPrediction);
+    document.getElementById('banner').textContent='X~Code V24.18 | ID: '+accountId+' | R: '+model.rounds+' | SCAN '+(scanning?'ON':'OFF');
+    document.getElementById('mini').innerHTML='<span style="color:#c6ff00">Case '+pred+'</span> · <span style="color:#c6ff00">'+pct+'%</span> · <span style="color:#9cf">'+mode+'</span> · R:'+model.rounds+(extra?'<br><span style="color:#aaa;font-size:11px">'+extra+'</span>':'');
+    document.getElementById('sR').textContent=model.rounds;
+    document.getElementById('sPct').textContent=pct+'%';
+    document.getElementById('sMode').textContent=mode;
+    document.getElementById('sAI').textContent=accountId;
+    const h=document.getElementById('hist');
+    h.innerHTML=model.cupHistory.length?model.cupHistory.slice(-24).reverse().map(c=>'<span>'+c+'</span>').join(''):'<span style="color:var(--dim);border:none;background:none">—</span>';
   }
 
-  function applyResult(p, source){
-    setSpin(true);
-    if(p.ai){ accountId=String(p.ai); document.getElementById('accountId').value=accountId; }
-    lastMeta={trc:p.trc.slice(),cf:p.cf,sw:p.sw,gfi:p.gfi};
-    learn(p.trc,p.gfi);
-    lastPrediction=predict();
-    showPrediction(lastPrediction);
-    document.getElementById('liveDot').classList.add('on');
-    document.getElementById('liveStatus').textContent='MakeAction · TRC ['+p.trc.join(',')+'] · next='+lastPrediction;
-    const extra='TRC ['+p.trc.join(',')+']'+(p.sw!=null?' · SW '+p.sw:'')+(p.cf!=null?' · CF '+p.cf:'')+' · src '+source;
-    updateUI(extra);
-    log('Appris TRC ['+p.trc.join(',')+'] GFI='+p.gfi+' → NEXT case '+lastPrediction+' ('+source+')','ok');
-    setTimeout(function(){ setSpin(false); },900);
-  }
-
-  function ingestObject(obj){
-    // Export Scan_intim
-    if(obj&&Array.isArray(obj.requests)){
-      let n=0;
-      obj.requests.forEach(function(r){
-        const url=(r.url||'').toLowerCase();
-        if(url.includes('makebet')) return;
-        let body=r.body;
-        if(body==null) return;
-        if(typeof body==='string'){ try{body=JSON.parse(body);}catch(e){return;} }
-        const p=extractPayload(body, url);
-        if(p){ applyResult(p,'scan'); n++; }
-      });
-      if(n){ log('Scan_intim: '+n+' MakeAction intégrés','scan'); return true; }
-      log('Scan sans MakeAction/TRC exploitable','err');
-      return false;
+  function onResult(p, src){
+    if(!scanning && src!=='paste'){ log('Résultat ignoré — SCAN off','err'); return; }
+    // Vérifie compte si AI présent
+    if(p.ai && String(p.ai)!==String(accountId) && String(p.ai)!==ALLOWED_ID){
+      log('AI '+p.ai+' ≠ compte verrouillé '+accountId+' — ignoré','err');
+      return;
     }
-    const p=extractPayload(obj,'makeaction');
-    if(!p){ log('Pas de TRC valide — besoin MakeAction avec RS.GM.TRC','err'); return false; }
-    applyResult(p,'paste');
-    return true;
+    setSpin(true);
+    learn(p.trc, p.gfi);
+    const next=predict();
+    if(autoNext){
+      showPred(next);
+      log('AUTO signal → case '+next+' ('+src+') TRC['+p.trc.join(',')+']','ok');
+    } else {
+      lastPrediction=next;
+      document.getElementById('jouerAlert').classList.add('show');
+      document.getElementById('btnNext').classList.add('ready');
+      document.getElementById('plabel').textContent='Résultat reçu — appuyez NEXT GAME';
+      document.getElementById('pval').textContent='?';
+      log('Résultat stocké — appuyez NEXT GAME','scan');
+    }
+    updateUI('TRC ['+p.trc.join(',')+'] · '+src);
+    setTimeout(()=>setSpin(false),700);
   }
 
-  document.getElementById('btnIngest').onclick=function(){
-    const raw=document.getElementById('jsonPaste').value.trim();
-    if(!raw){ log('Colle un JSON MakeAction ou Scan_intim','err'); return; }
-    try{ ingestObject(JSON.parse(raw)); }
-    catch(e){ log('JSON invalide: '+e.message,'err'); }
-  };
-
-  document.getElementById('btnPredict').onclick=function(){
-    if(model.rounds===0){ log('Ingere d’abord au moins 1 MakeAction','err'); return; }
-    setSpin(true);
-    document.getElementById('predValue').classList.add('scanning');
-    document.getElementById('predValue').textContent='…';
-    setTimeout(function(){
-      lastPrediction=predict();
-      showPrediction(lastPrediction);
-      log('Next prédiction forcée → case '+lastPrediction,'info');
-      setSpin(false);
-    },400);
-  };
-
-  document.getElementById('btnDemo').onclick=function(){
-    const samples=[
-      {"SB":2,"CF":1.45,"SW":870,"RS":{"FC":[2.91,1.45],"GM":{"GID":"demo1","GFI":2,"TRC":[0,1,1]}},"AN":2,"BS":600,"AI":1460363481},
-      {"SB":2,"CF":1.45,"SW":2900,"RS":{"GM":{"GFI":2,"TRC":[1,1,0]}},"BS":2000,"AI":1460363481},
-      {"SB":3,"CF":0,"SW":0,"RS":{"GM":{"GFI":2,"TRC":[1,0,1]}},"BS":2000,"AI":1460363481},
-      {"SB":2,"CF":1.45,"SW":2900,"RS":{"GM":{"GFI":2,"TRC":[0,1,1]}},"BS":2000,"AI":1460363481},
-      {"SB":2,"CF":1.45,"SW":8700,"RS":{"GM":{"GFI":2,"TRC":[1,1,0]}},"BS":6000,"AI":1460363481}
-    ];
-    samples.forEach(function(s,i){ setTimeout(function(){ applyResult(extractPayload(s,'makeaction'),'demo'); }, i*350); });
-    log('Démo: 5 MakeAction rejoués','scan');
-  };
-
-  document.getElementById('btnReset').onclick=function(){
-    model.rounds=0; model.cupHistory=[];
-    model.modeStats={0:[0,0,0],1:[0,0,0],2:[0,0,0]};
-    model.performance={freq:{win:0,total:0},rec:{win:0,total:0},markov1:{win:0,total:0},markov2:{win:0,total:0}};
-    lastPrediction=null; lastConfidence=0; lastMeta={trc:null,cf:null,sw:null,gfi:null};
-    save();
-    document.getElementById('predValue').textContent='—';
-    document.getElementById('predLabel').textContent='En attente de données';
-    document.getElementById('predSub').textContent='Apprend uniquement MakeAction · RS.GM.TRC · ignore MakeBet';
-    document.querySelectorAll('.cup').forEach(c=>c.classList.remove('active','lose'));
-    document.getElementById('liveDot').classList.remove('on');
-    document.getElementById('liveStatus').textContent='Modèle réinitialisé';
+  // ——— GATE ———
+  document.getElementById('gateBtn').onclick=function(){
+    const id=document.getElementById('gateId').value.trim();
+    const err=document.getElementById('gateErr');
+    if(!id){ err.textContent='Entrez un ID'; return; }
+    if(id!==ALLOWED_ID){
+      err.textContent='Id non configuré. Utilisez le compte autorisé.';
+      log('ID refusé: '+id,'err');
+      return;
+    }
+    accountId=id;
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('main').classList.add('show');
     updateUI();
-    log('Reset modèle','info');
+    log('Compte '+accountId+' validé — appuyez SCAN dans le jeu','ok');
+  };
+  document.getElementById('gateId').addEventListener('keypress',e=>{ if(e.key==='Enter') document.getElementById('gateBtn').click(); });
+
+  // ——— SCAN ———
+  document.getElementById('btnScan').onclick=function(){
+    scanning=true;
+    this.disabled=true;
+    document.getElementById('btnStop').style.display='block';
+    document.getElementById('btnNext').disabled=false;
+    document.getElementById('dot').className='dot on';
+    document.getElementById('statusText').textContent='SCAN actif — restez dans Thimbles sur le site';
+    document.getElementById('plabel').textContent='Scan connecté · jouez une manche';
+    document.getElementById('psub').textContent='Au moment du choix : NEXT GAME (ou auto si MakeAction reçu)';
+    updateUI();
+    log('SCAN ON — écoute MakeAction / postMessage injecteur','scan');
+  };
+  document.getElementById('btnStop').onclick=function(){
+    scanning=false;
+    document.getElementById('btnScan').disabled=false;
+    this.style.display='none';
+    document.getElementById('btnNext').disabled=true;
+    document.getElementById('btnNext').classList.remove('ready');
+    document.getElementById('dot').className='dot';
+    document.getElementById('statusText').textContent='SCAN arrêté';
+    document.getElementById('jouerAlert').classList.remove('show');
+    updateUI();
+    log('SCAN OFF','info');
   };
 
-  // Bridge injecteur V24.18
+  // ——— NEXT GAME ———
+  document.getElementById('btnNext').onclick=function(){
+    if(!scanning){ log('Activez SCAN d’abord','err'); return; }
+    setSpin(true);
+    document.getElementById('pval').classList.add('scan');
+    document.getElementById('pval').textContent='…';
+    document.getElementById('jouerAlert').classList.remove('show');
+    this.classList.remove('ready');
+    setTimeout(function(){
+      if(model.rounds===0){
+        // pas encore d’historique : signal neutre / attente data
+        document.getElementById('pval').classList.remove('scan');
+        document.getElementById('pval').textContent='—';
+        document.getElementById('plabel').textContent='Pas encore de MakeAction — rejouez / collez JSON';
+        log('NEXT sans historique serveur','err');
+        setSpin(false);
+        return;
+      }
+      const idx=predict();
+      showPred(idx);
+      log('NEXT GAME → signal case '+idx,'ok');
+      setSpin(false);
+    },450);
+  };
+
+  // Paste MakeAction
+  document.getElementById('btnPaste').onclick=function(){
+    const raw=document.getElementById('paste').value.trim();
+    if(!raw){ log('Colle un JSON','err'); return; }
+    try{
+      const obj=JSON.parse(raw);
+      if(Array.isArray(obj.requests)){
+        let n=0;
+        obj.requests.forEach(r=>{
+          let b=r.body; if(typeof b==='string') try{b=JSON.parse(b);}catch(e){return;}
+          const p=extractPayload(b,r.url||'makeaction');
+          if(p){ onResult(p,'scan-json'); n++; }
+        });
+        if(!n) log('Aucun MakeAction dans le scan','err');
+        return;
+      }
+      const p=extractPayload(obj,'makeaction');
+      if(!p){ log('Pas de TRC MakeAction','err'); return; }
+      // force scan path for paste
+      const was=scanning; scanning=true; onResult(p,'paste'); scanning=was||scanning;
+    }catch(e){ log('JSON invalide','err'); }
+  };
+
+  // Injector bridge — auto
   window.addEventListener('message',function(ev){
-    const d=ev.data;
-    if(!d) return;
+    const d=ev.data; if(!d) return;
     if(d.type==='KH_THIMBLES_RESULT' && Array.isArray(d.trc)){
-      applyResult({trc:d.trc,gfi:d.gfi||0,ai:d.ai,cf:d.cf,sw:d.sw}, d.source||'injector');
+      onResult({trc:d.trc,gfi:d.gfi||0,ai:d.ai,cf:d.cf,sw:d.sw}, d.source||'injector');
     }
     if(d.type==='KH_THIMBLES_ACCOUNT' && d.id){
-      accountId=String(d.id);
-      document.getElementById('accountId').value=accountId;
-      updateUI();
-      log('Account détecté: '+accountId,'info');
+      if(String(d.id)===ALLOWED_ID || String(d.id)===String(accountId)){
+        log('Compte jeu détecté live: '+d.id,'ok');
+      }
     }
   });
 
   // Matrix
   (function(){
-    const box=document.getElementById('matrix');
-    const c=document.createElement('canvas'); box.appendChild(c);
-    const ctx=c.getContext('2d');
-    let w,h,cols,drops;
-    function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(1);}
-    resize(); addEventListener('resize',resize);
-    const chars='01アイウエオカキクケコABTX~Code894';
+    const box=document.getElementById('matrix'); const c=document.createElement('canvas'); box.appendChild(c);
+    const ctx=c.getContext('2d'); let w,h,cols,drops;
+    function rz(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(1);} rz(); addEventListener('resize',rz);
+    const ch='01アイウエX~Code894';
     setInterval(function(){
-      ctx.fillStyle='rgba(0,0,0,.07)'; ctx.fillRect(0,0,w,h);
-      ctx.fillStyle='#0f0'; ctx.font='14px monospace';
-      for(let i=0;i<drops.length;i++){
-        ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*16,drops[i]*16);
-        if(drops[i]*16>h&&Math.random()>0.975) drops[i]=0;
-        drops[i]++;
-      }
+      ctx.fillStyle='rgba(0,0,0,.07)'; ctx.fillRect(0,0,w,h); ctx.fillStyle='#0f0'; ctx.font='14px monospace';
+      for(let i=0;i<drops.length;i++){ ctx.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,drops[i]*16); if(drops[i]*16>h&&Math.random()>0.975) drops[i]=0; drops[i]++; }
     },50);
   })();
 
-  // compte saisi manuellement
-  document.getElementById('accountId').addEventListener('change',function(){
-    const v=this.value.trim();
-    if(v){ accountId=v; save(); updateUI(); }
-  });
-
-  updateUI();
-  log('Detector V24.18 prêt — propriétés injecteur actives','ok');
-  log('MakeAction only · Next prédiction · Mini live · Fade · Mode 1/2 billes','info');
+  log('Système verrouillé — entrez ID compte jeu','info');
 })();
 </script>
 </body>
