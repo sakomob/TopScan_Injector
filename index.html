@@ -1171,18 +1171,21 @@
             </div>
         </section>
 
-        <!-- Screen Capture Section -->
-        <section class="capture-section">
-            <div class="capture-header">
-                <span class="capture-title">Capteur Vidéo (Écran du jeu)</span>
-                <span class="capture-status" id="capture-status">Inactif</span>
+        <!-- Moteur prédictif V24 (remplace capture) -->
+        <section class="control-section" id="algo-section">
+            <div class="input-label" style="margin-bottom:10px">Algorithmes prédictifs V24</div>
+            <div class="live-data-grid" style="margin-bottom:12px">
+                <div class="live-data-item"><div class="live-data-value" id="algo-freq">—</div><div class="live-data-label">Fréquence</div></div>
+                <div class="live-data-item"><div class="live-data-value" id="algo-rec">—</div><div class="live-data-label">Récence</div></div>
+                <div class="live-data-item"><div class="live-data-value" id="algo-markov">—</div><div class="live-data-label">Markov</div></div>
             </div>
-            <div class="capture-preview" id="capture-preview">
-                <video id="capture-video" autoplay muted playsinline></video>
+            <div style="font-size:11px;color:var(--text-dim);line-height:1.4;margin-bottom:10px">
+                Fusion adaptative : fréquence + récence + Markov 1/2 · apprentissage sur TRC MakeAction (injecteur / JSON)
             </div>
-            <button class="capture-btn" id="capture-btn">CAPTURER L'ÉCRAN DU JEU</button>
-            <div class="capture-warning" id="capture-warning">
-                Capture vidéo requise. Allez sur l'onglet du jeu pour suivre le mélange des boîtes.
+            <textarea id="json-paste" class="input-field" style="min-height:70px;font-size:11px" placeholder="Coller MakeAction ou export Scan_intim (optionnel)"></textarea>
+            <div class="btn-group" style="margin-top:10px">
+                <button class="btn btn-secondary" id="ingest-btn" type="button">INGÉRER TRC</button>
+                <button class="btn btn-secondary" id="predict-now-btn" type="button">NEXT PRÉDICTION</button>
             </div>
         </section>
 
@@ -1384,11 +1387,7 @@
                 jouerAlert: document.getElementById('jouer-alert'),
                 jouerCountdown: document.getElementById('jouer-countdown'),
                 // Capture elements
-                captureBtn: document.getElementById('capture-btn'),
-                captureStatus: document.getElementById('capture-status'),
-                capturePreview: document.getElementById('capture-preview'),
-                captureVideo: document.getElementById('capture-video'),
-                captureWarning: document.getElementById('capture-warning'),
+                /* capture removed */
                 markLossBtn: document.getElementById('mark-loss-btn'),
                 sessionAlert: document.getElementById('session-alert'),
                 sessionAlertMessage: document.getElementById('session-alert-message'),
@@ -1446,69 +1445,11 @@
             }
 
             // ========== SCREEN CAPTURE (Capteur Vidéo) ==========
-            async function startScreenCapture() {
-                try {
-                    if (state.isCapturing) {
-                        stopScreenCapture();
-                        return;
-                    }
-
-                    const stream = await navigator.mediaDevices.getDisplayMedia({
-                        video: {
-                            displaySurface: 'browser',
-                            frameRate: 15
-                        },
-                        audio: false
-                    });
-
-                    state.captureStream = stream;
-                    state.isCapturing = true;
-
-                    el.captureVideo.srcObject = stream;
-                    el.capturePreview.classList.add('active');
-                    el.captureBtn.classList.add('active');
-                    el.captureBtn.textContent = 'ARRÊTER LA CAPTURE';
-                    el.captureStatus.textContent = 'Actif';
-                    el.captureStatus.classList.add('active');
-                    el.captureWarning.classList.remove('visible');
-
-                    logToConsole('✓ Capture d\'écran du jeu activée', 'success');
-
-                    // If user stops sharing from browser UI
-                    stream.getVideoTracks()[0].onended = () => {
-                        stopScreenCapture();
-                        logToConsole('Capture d\'écran arrêtée par l\'utilisateur', 'error');
-                    };
-
-                } catch (err) {
-                    logToConsole('Capture refusée ou erreur: ' + err.message, 'error');
-                    el.captureWarning.classList.add('visible');
-                    el.captureWarning.textContent = 'Capture refusée. Autorisez le partage de l\'onglet du jeu.';
-                }
+            function startScreenCapture() {
+                logToConsole('Capture désactivée — algorithmes prédictifs V24 actifs', 'info');
             }
-
-            function stopScreenCapture() {
-                if (state.captureStream) {
-                    state.captureStream.getTracks().forEach(track => track.stop());
-                    state.captureStream = null;
-                }
-                state.isCapturing = false;
-
-                el.captureVideo.srcObject = null;
-                el.capturePreview.classList.remove('active');
-                el.captureBtn.classList.remove('active');
-                el.captureBtn.textContent = 'CAPTURER L\'ÉCRAN DU JEU';
-                el.captureStatus.textContent = 'Inactif';
-                el.captureStatus.classList.remove('active');
-
-                logToConsole('Capture d\'écran désactivée', 'info');
-            }
-
-            function isCaptureActive() {
-                return state.isCapturing && state.captureStream &&
-                       state.captureStream.getVideoTracks().length > 0 &&
-                       state.captureStream.getVideoTracks()[0].readyState === 'live';
-            }
+            function stopScreenCapture() {}
+            function isCaptureActive() { return false; }
 
             // WebSocket Connection
             function connectWebSocket() {
@@ -1917,7 +1858,187 @@
             }
 
             // Generate prediction based on live WebSocket data
+            
+            // ========== MOTEUR PRÉDICTIF V24 (remplace capture) ==========
+            const predModel = {
+                rounds: 0,
+                cupHistory: [],
+                modeStats: {0:[0,0,0],1:[0,0,0],2:[0,0,0]},
+                performance: {
+                    freq:{win:0,total:0},
+                    rec:{win:0,total:0},
+                    markov1:{win:0,total:0},
+                    markov2:{win:0,total:0}
+                }
+            };
+            let predMode = 0;
+            let lastEnginePred = null;
+            let lastEngineConf = 0;
+
+            function extractTrcPayload(data, url) {
+                if (!data || typeof data !== 'object') return null;
+                const u = (url || '').toLowerCase();
+                if (u.includes('makebet')) return null;
+                const gm = data.RS && data.RS.GM ? data.RS.GM : null;
+                const trc = (gm && Array.isArray(gm.TRC) ? gm.TRC : null)
+                    || (Array.isArray(data.TRC) ? data.TRC : null);
+                if (!Array.isArray(trc) || trc.length < 3) return null;
+                return {
+                    trc: trc.map(v => (v === 1 || v === true || v === '1') ? 1 : 0),
+                    gfi: (gm && gm.GFI != null) ? Number(gm.GFI) : (data.GFI != null ? Number(data.GFI) : 0),
+                    ai: data.AI != null ? String(data.AI) : null
+                };
+            }
+
+            function freqModel() {
+                const s = predModel.modeStats[predMode] || [0,0,0];
+                const t = s.reduce((a,b)=>a+b,0) || 1;
+                return s.map(c => c / t);
+            }
+            function recModel() {
+                const h = predModel.cupHistory.slice(-30);
+                const w = [0,0,0];
+                h.forEach((c,i) => { w[c] += (i+1); });
+                const t = w.reduce((a,b)=>a+b,0) || 1;
+                return w.map(x => x / t);
+            }
+            function markov1Model() {
+                const h = predModel.cupHistory;
+                if (h.length < 2) return [1/3,1/3,1/3];
+                const tr = [[0,0,0],[0,0,0],[0,0,0]];
+                for (let i = 1; i < h.length; i++) tr[h[i-1]][h[i]]++;
+                const row = tr[h[h.length-1]];
+                const t = row.reduce((a,b)=>a+b,0) || 1;
+                return row.map(x => x / t);
+            }
+            function markov2Model() {
+                const h = predModel.cupHistory;
+                if (h.length < 3) return markov1Model();
+                const key = h[h.length-2] + ',' + h[h.length-1];
+                const map = {};
+                for (let i = 2; i < h.length; i++) {
+                    const k = h[i-2] + ',' + h[i-1];
+                    if (!map[k]) map[k] = [0,0,0];
+                    map[k][h[i]]++;
+                }
+                const row = map[key] || [1,1,1];
+                const t = row.reduce((a,b)=>a+b,0) || 1;
+                return row.map(x => x / t);
+            }
+
+            function enginePredictIndex() {
+                // retourne 0/1/2
+                if (predModel.rounds < 2) return secureRandom(3);
+                const models = {
+                    freq: freqModel(),
+                    rec: recModel(),
+                    markov1: markov1Model(),
+                    markov2: markov2Model()
+                };
+                const scores = [0,0,0];
+                let wsum = 0;
+                for (const key of Object.keys(models)) {
+                    const p = predModel.performance[key];
+                    const acc = p.total > 0 ? p.win / p.total : 0.33;
+                    const w = 0.15 + acc;
+                    wsum += w;
+                    models[key].forEach((v,i) => { scores[i] += v * w; });
+                }
+                const norm = scores.map(s => s / (wsum || 1));
+                let best = 0;
+                for (let i = 1; i < 3; i++) if (norm[i] > norm[best]) best = i;
+                lastEngineConf = Math.min(0.95, 0.34 + norm[best] * 0.6 + Math.min(predModel.rounds, 40) * 0.005);
+                lastEnginePred = best;
+                // UI algo
+                const f = freqModel(), r = recModel(), m = markov1Model();
+                const fmt = (arr) => arr.map((x,i)=>i+':'+Math.round(x*100)+'%').join(' ');
+                const af = document.getElementById('algo-freq');
+                const ar = document.getElementById('algo-rec');
+                const am = document.getElementById('algo-markov');
+                if (af) af.textContent = (best) + ' · ' + Math.round(f[best]*100) + '%';
+                if (ar) ar.textContent = (best) + ' · ' + Math.round(r[best]*100) + '%';
+                if (am) am.textContent = (best) + ' · ' + Math.round(m[best]*100) + '%';
+                if (el.liveConfidence) el.liveConfidence.textContent = Math.round(lastEngineConf * 100) + '%';
+                return best;
+            }
+
+            function engineLearn(trc, gfi) {
+                if (!Array.isArray(trc) || trc.length < 3) return;
+                predMode = gfi || 0;
+                predModel.rounds++;
+                if (!predModel.modeStats[predMode]) predModel.modeStats[predMode] = [0,0,0];
+                const winners = [];
+                trc.forEach((v,i) => {
+                    if (v === 1) {
+                        predModel.modeStats[predMode][i]++;
+                        predModel.cupHistory.push(i);
+                        winners.push(i);
+                    }
+                });
+                if (winners.length && lastEnginePred !== null) {
+                    const models = { freq: freqModel(), rec: recModel(), markov1: markov1Model(), markov2: markov2Model() };
+                    for (const key of Object.keys(models)) {
+                        const pred = models[key].indexOf(Math.max(...models[key]));
+                        predModel.performance[key].total++;
+                        if (winners.indexOf(pred) !== -1) predModel.performance[key].win++;
+                    }
+                }
+                if (predModel.cupHistory.length > 500) predModel.cupHistory = predModel.cupHistory.slice(-500);
+                // sync liveData for legacy UI (cups 1-based)
+                winners.forEach(w => {
+                    state.liveData.lastResults.unshift(w + 1);
+                });
+                if (state.liveData.lastResults.length > 40) state.liveData.lastResults = state.liveData.lastResults.slice(0, 40);
+                if (el.liveResult && winners.length) el.liveResult.textContent = String(winners[0]);
+                logToConsole('TRC appris [' + trc.join(',') + '] GFI=' + predMode + ' R=' + predModel.rounds, 'success');
+            }
+
+            function ingestJsonText(raw) {
+                try {
+                    const obj = JSON.parse(raw);
+                    if (Array.isArray(obj.requests)) {
+                        let n = 0;
+                        obj.requests.forEach(r => {
+                            let b = r.body;
+                            if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { return; } }
+                            const p = extractTrcPayload(b, r.url || 'makeaction');
+                            if (p) { engineLearn(p.trc, p.gfi); n++; }
+                        });
+                        logToConsole('Scan: ' + n + ' MakeAction intégrés', n ? 'success' : 'error');
+                        return n > 0;
+                    }
+                    const p = extractTrcPayload(obj, 'makeaction');
+                    if (!p) { logToConsole('Pas de TRC MakeAction', 'error'); return false; }
+                    engineLearn(p.trc, p.gfi);
+                    return true;
+                } catch (e) {
+                    logToConsole('JSON invalide', 'error');
+                    return false;
+                }
+            }
+
+            // Bridge injecteur
+            window.addEventListener('message', function (ev) {
+                const d = ev.data;
+                if (!d) return;
+                if (d.type === 'KH_THIMBLES_RESULT' && Array.isArray(d.trc)) {
+                    engineLearn(d.trc, d.gfi || 0);
+                    const idx = enginePredictIndex();
+                    if (state.isRunning) {
+                        showPrediction(idx + 1);
+                        el.predictionLabel.textContent = 'Live injecteur → Gobelet ' + (idx + 1);
+                    }
+                }
+            });
+
+
             function generateLivePrediction() {
+                // Moteur V24 prioritaire si assez de rounds
+                if (predModel.rounds >= 2) {
+                    const idx = enginePredictIndex(); // 0/1/2
+                    return idx + 1; // UI en 1/2/3
+                }
+
                 const recentResults = state.liveData.lastResults.slice(0, 10);
 
                 if (recentResults.length === 0) {
@@ -2183,7 +2304,7 @@
                 el.predictionValue.textContent = '—';
                 el.predictionValue.classList.remove('scanning');
                 el.predictionLabel.textContent = 'En attente...';
-                el.captureWarning.classList.remove('visible');
+                /* no capture */
 
                 document.querySelectorAll('.cup-item').forEach(item => {
                     item.classList.remove('active', 'sensor-red', 'manual-selected');
@@ -2229,7 +2350,7 @@
 
             el.startBtn.addEventListener('click', startDetection);
             el.stopBtn.addEventListener('click', stopDetection);
-            el.captureBtn.addEventListener('click', startScreenCapture);
+            // capture retirée — algorithmes V24
 
             el.markLossBtn.addEventListener('click', () => {
                 if (!state.stats.pendingRound || state.stats.pendingRound.settled) return;
@@ -2237,6 +2358,24 @@
                 el.predictionLabel.textContent = state.isRunning
                     ? 'Échec enregistré manuellement. Attends le prochain tour.'
                     : 'Pause de sécurité après 2 échecs consécutifs.';
+            });
+
+            const ingestBtn = document.getElementById('ingest-btn');
+            const predictNowBtn = document.getElementById('predict-now-btn');
+            if (ingestBtn) ingestBtn.addEventListener('click', () => {
+                const raw = (document.getElementById('json-paste') || {}).value || '';
+                if (!raw.trim()) { logToConsole('Colle un JSON MakeAction', 'error'); return; }
+                if (ingestJsonText(raw.trim())) {
+                    const idx = enginePredictIndex();
+                    showPrediction(idx + 1);
+                    el.predictionLabel.textContent = 'Algo V24 → Gobelet ' + (idx + 1) + ' (' + Math.round(lastEngineConf*100) + '%)';
+                }
+            });
+            if (predictNowBtn) predictNowBtn.addEventListener('click', () => {
+                const idx = enginePredictIndex();
+                showPrediction(idx + 1);
+                el.predictionLabel.textContent = 'Next V24 → Gobelet ' + (idx + 1);
+                logToConsole('Next prédiction forcée → ' + (idx + 1), 'success');
             });
 
             el.clearHistory.addEventListener('click', () => {
@@ -2341,8 +2480,8 @@
             // Initialize
             updateStats();
             renderHistory();
-            logToConsole('Système X~Code● v19.0 initialisé', 'success');
-            logToConsole('WebSocket Live Mode activé', 'info');
+            logToConsole('Système X~Code● v24.0 — algos prédictifs (sans capture)', 'success');
+            logToConsole('Moteur V24 : fréquence + récence + Markov', 'info');
             startMatrix();
 
         })();
