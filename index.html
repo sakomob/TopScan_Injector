@@ -3,125 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>X~Code● Thimbles V24.22</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>X~Code● Thimbles V24.18</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#050505;
-  --card:#0e0e10;
-  --in:#16161a;
-  --orange:#ff6b1a;
-  --red:#ff2d2d;
-  --lime:#c6ff00;
-  --text:#eee;
-  --dim:#888;
-  --border:rgba(255,107,26,.35);
-}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Share Tech Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh}
-.matrix{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+:root{--p:#00ff88;--pd:#00cc6a;--bg:#0a0a0f;--card:#12121a;--in:#1a1a24;--t:#e0e0e0;--dim:#888;--glow:rgba(0,255,136,.4);--bad:#ff5555}
+body{font-family:'Share Tech Mono',monospace;background:#000;color:var(--t);min-height:100vh;overflow-x:hidden}
+.matrix{position:fixed;inset:0;z-index:0;pointer-events:none}
 .app{max-width:560px;margin:0 auto;padding:14px;position:relative;z-index:1}
 
-/* GATE */
-#gate{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+/* ——— GATE ID ——— */
+#gate{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:20px}
 #gate.hidden{display:none}
-.gate-box{width:100%;max-width:380px;background:var(--card);border:2px solid var(--orange);border-radius:16px;padding:26px 20px;text-align:center;box-shadow:0 0 40px rgba(255,107,26,.25)}
-.gate-box h1{font-family:Orbitron,sans-serif;font-size:22px;color:var(--lime);letter-spacing:2px;margin-bottom:6px}
-.gate-box p{font-size:12px;color:var(--dim);margin-bottom:16px;line-height:1.4}
-.gate-box input{width:100%;padding:13px;background:var(--in);border:2px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;text-align:center;font-family:inherit;margin-bottom:10px}
-.gate-box input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 14px rgba(255,107,26,.35)}
-.gate-err{color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px}
-.gate-box button{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--orange),#ff3b00);color:#111;font-family:Orbitron,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;cursor:pointer}
-.gate-box button:hover{filter:brightness(1.1);box-shadow:0 0 20px rgba(255,107,26,.4)}
+.gate-box{width:100%;max-width:380px;background:var(--card);border:2px solid var(--p);border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 0 40px rgba(0,255,136,.2)}
+.gate-box h1{font-family:Orbitron,sans-serif;font-size:22px;color:var(--p);text-shadow:0 0 18px var(--glow);margin-bottom:6px}
+.gate-box p{font-size:12px;color:var(--dim);margin-bottom:18px;line-height:1.4}
+.gate-box input{width:100%;padding:14px;background:var(--in);border:2px solid rgba(0,255,136,.35);border-radius:10px;color:var(--t);font-size:16px;font-family:inherit;text-align:center;letter-spacing:1px;margin-bottom:12px}
+.gate-box input:focus{outline:none;border-color:var(--p);box-shadow:0 0 16px var(--glow)}
+.gate-box .err{color:var(--bad);font-size:12px;min-height:18px;margin-bottom:8px}
+.gate-box button{width:100%;padding:14px;border:none;border-radius:10px;background:var(--p);color:#0a0a0f;font-family:Orbitron,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;cursor:pointer}
+.gate-box button:hover{background:#00ffaa;box-shadow:0 0 22px var(--glow)}
 
-#main{display:none}#main.show{display:block}
+/* ——— MAIN ——— */
+#main{display:none}
+#main.show{display:block}
+.header{text-align:center;padding:18px;margin-bottom:12px;background:linear-gradient(135deg,var(--card),rgba(0,255,136,.06));border:1px solid var(--pd);border-radius:14px}
+.brand{font-family:Orbitron,sans-serif;font-size:24px;font-weight:900;color:var(--p);text-shadow:0 0 18px var(--glow)}
+.tag{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid var(--pd);border-radius:14px;font-size:10px;color:var(--p);background:rgba(0,255,136,.12)}
 
-.header{text-align:center;padding:18px;margin-bottom:12px;background:linear-gradient(135deg,var(--card),rgba(255,107,26,.08));border:1px solid var(--border);border-radius:14px}
-.brand{font-family:Orbitron,sans-serif;font-size:24px;font-weight:900;color:var(--lime);text-shadow:0 0 16px rgba(198,255,0,.35)}
-.tag{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid var(--orange);border-radius:14px;font-size:10px;color:var(--orange);background:rgba(255,107,26,.1)}
+@keyframes fadeL{0%{background:linear-gradient(105deg,#c6ff00,#7dffb3,#00e5ff)}25%{background:linear-gradient(105deg,#00e5ff,#7db8ff,#c08cff)}50%{background:linear-gradient(105deg,#ff6bcb,#ff9f7a,#ffd166)}75%{background:linear-gradient(105deg,#ffd166,#c6ff00,#7dffb3)}100%{background:linear-gradient(105deg,#c6ff00,#7dffb3,#00e5ff)}}
+.banner{animation:fadeL 4.5s ease-in-out infinite;color:#111;font-weight:900;border:2px solid #222;border-radius:10px;padding:8px 12px;text-align:center;margin-bottom:12px;font-family:Orbitron,sans-serif;font-size:12px}
 
-@keyframes fadeL{
-  0%{background:linear-gradient(105deg,#c6ff00,#ff6b1a,#ff2d2d)}
-  33%{background:linear-gradient(105deg,#ff6b1a,#ff2d2d,#c6ff00)}
-  66%{background:linear-gradient(105deg,#ff2d2d,#c6ff00,#ff6b1a)}
-  100%{background:linear-gradient(105deg,#c6ff00,#ff6b1a,#ff2d2d)}
-}
-.banner{animation:fadeL 5s ease-in-out infinite;color:#111;font-weight:900;border:2px solid #222;border-radius:10px;padding:8px 12px;text-align:center;margin-bottom:12px;font-family:Orbitron,sans-serif;font-size:12px}
-
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
-.card h2{font-family:Orbitron,sans-serif;font-size:11px;color:var(--orange);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.card{background:var(--card);border:1px solid rgba(0,255,136,.22);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-family:Orbitron,sans-serif;font-size:11px;color:var(--p);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
 
 .status{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;flex-wrap:wrap}
-.dot{width:11px;height:11px;border-radius:50%;background:var(--red);flex-shrink:0}
-.dot.on{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.spin{width:15px;height:15px;border:2px solid #333;border-top-color:var(--lime);border-radius:50%;display:none}
-.spin.on{display:inline-block;animation:rot .75s linear infinite}
+.dot{width:11px;height:11px;border-radius:50%;background:#ff6b35;flex-shrink:0}
+.dot.on{background:var(--p);box-shadow:0 0 12px var(--p)}
+.dot.wait{background:#ffcc00;box-shadow:0 0 10px #ffcc00;animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.spin{width:16px;height:16px;border:2px solid #333;border-top-color:#c6ff00;border-radius:50%;display:none}
+.spin.on{display:inline-block;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 
-.btn{width:100%;padding:13px;border-radius:11px;font-family:Orbitron,sans-serif;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;border:2px solid var(--orange);margin-bottom:8px;transition:.2s}
-.btn-main{background:linear-gradient(135deg,var(--orange),#e84e00);color:#111;border-color:var(--orange)}
-.btn-main:hover{filter:brightness(1.08);box-shadow:0 0 18px rgba(255,107,26,.4)}
-.btn-main:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-.btn-lime{background:transparent;color:var(--lime);border-color:var(--lime)}
-.btn-lime:hover{background:rgba(198,255,0,.1)}
-.btn-lime:disabled{opacity:.35;cursor:not-allowed}
-.btn-red{background:transparent;color:var(--red);border-color:var(--red)}
-.hint{font-size:11px;color:var(--dim);line-height:1.4;text-align:center}
+.btn{width:100%;padding:14px;border-radius:12px;font-family:Orbitron,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;border:2px solid var(--p);margin-bottom:8px;transition:.2s}
+.btn-scan{background:var(--p);color:#0a0a0f}
+.btn-scan:hover{background:#00ffaa;box-shadow:0 0 24px var(--glow)}
+.btn-scan:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-next{background:transparent;color:var(--p)}
+.btn-next:hover{background:rgba(0,255,136,.12)}
+.btn-next.ready{background:rgba(0,255,136,.15);border-color:#c6ff00;color:#c6ff00;box-shadow:0 0 18px rgba(198,255,0,.25)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+.btn-stop{border-color:#ff5555;color:#ff8888;background:transparent}
+.hint{font-size:11px;color:var(--dim);line-height:1.4;margin-top:4px;text-align:center}
 
-.pred{text-align:center;border:2px solid var(--lime);box-shadow:0 0 28px rgba(198,255,0,.12);padding:22px 14px}
+.pred{text-align:center;border:2px solid var(--p);box-shadow:0 0 28px rgba(0,255,136,.14);padding:22px 14px}
 .pred-title{font-family:Orbitron,sans-serif;font-size:11px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
 .rings{position:relative;width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;border:3px solid rgba(198,255,0,.28);border-radius:50%;animation:rp 2s ease-in-out infinite}
+.ring{position:absolute;border:3px solid rgba(0,255,136,.28);border-radius:50%;animation:rp 2s ease-in-out infinite}
 .ring:nth-child(1){inset:0}.ring:nth-child(2){inset:12%;animation-delay:.3s}.ring:nth-child(3){inset:24%;animation-delay:.6s}
 @keyframes rp{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.85;transform:scale(1.04)}}
-.pval{font-family:Orbitron,sans-serif;font-size:60px;font-weight:900;color:var(--lime);text-shadow:0 0 22px rgba(198,255,0,.5);z-index:2;position:relative}
+.pval{font-family:Orbitron,sans-serif;font-size:60px;font-weight:900;color:var(--p);text-shadow:0 0 24px var(--glow);z-index:2;position:relative}
 .pval.scan{animation:sp .7s ease-in-out infinite}
 @keyframes sp{50%{opacity:.4}}
 .plabel{font-size:14px;margin-bottom:2px}
 .psub{font-size:11px;color:var(--dim)}
-
-.cups{display:flex;justify-content:center;gap:22px;margin:16px 0 8px}
+.cups{display:flex;justify-content:center;gap:24px;margin:16px 0 8px}
 .cup{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cicon{width:52px;height:68px;background:linear-gradient(145deg,#3a2010,#5a3018);border-radius:26px 26px 12px 12px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.5);transition:.2s;border:2px solid #333}
-.cicon::before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:34px;height:34px;background:radial-gradient(circle,#8B4513,#3a2010);border-radius:50% 50% 0 0}
-.cup.on .cicon{border-color:var(--lime);box-shadow:0 0 20px rgba(198,255,0,.55)}
-.cup.on .cicon::after{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--lime)}
-.cup.off .cicon{border-color:var(--red);opacity:.75;transform:scale(.94);background:linear-gradient(145deg,#3a1010,#5a1818)}
+.cicon{width:52px;height:68px;background:linear-gradient(145deg,#8B4513,#A0522D);border-radius:26px 26px 12px 12px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.4);transition:.2s}
+.cicon::before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:34px;height:34px;background:radial-gradient(circle,#D2691E,#8B4513);border-radius:50% 50% 0 0}
+.cup.on .cicon{border:2px solid var(--p);box-shadow:0 0 22px var(--p)}
+.cup.on .cicon::after{content:'';position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:radial-gradient(circle,#FFD700,#FFA500);border-radius:50%;box-shadow:0 0 12px #FFD700}
+.cup.off .cicon{background:linear-gradient(145deg,#5a1a1a,#8a3030);border:2px solid #ff4444;opacity:.78;transform:scale(.94)}
 .cnum{font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;color:var(--dim)}
-.cup.on .cnum{color:var(--lime)}.cup.off .cnum{color:var(--red)}
-
-.mini{margin-top:12px;padding:9px 11px;background:rgba(0,0,0,.8);border:1px solid #3a3a20;border-radius:8px;font-size:12px;font-weight:700;line-height:1.45;color:var(--lime)}
+.cup.on .cnum{color:var(--p)}.cup.off .cnum{color:#ff6666}
+.mini{margin-top:12px;padding:9px 11px;background:rgba(0,0,0,.72);border:1px solid #445544;border-radius:8px;font-size:12px;font-weight:700;line-height:1.45}
 
 .stats{display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:6px}
-.sv{font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:var(--lime)}
-.sv.orange{color:var(--orange)}.sv.red{color:var(--red)}
+.sv{font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:var(--p)}
 .sl{font-size:9px;color:var(--dim);text-transform:uppercase;margin-top:2px}
-
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.cell{text-align:center;padding:8px;background:rgba(0,0,0,.4);border-radius:8px;border:1px solid rgba(255,107,26,.2)}
-.cv{font-family:Orbitron,sans-serif;font-size:13px;color:var(--orange);font-weight:700}
-.cl{font-size:9px;color:var(--dim);text-transform:uppercase;margin-top:2px}
-
-textarea,input.field{width:100%;padding:10px;background:var(--in);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:12px;margin-bottom:8px}
-textarea{min-height:72px;resize:vertical}
-textarea:focus,input.field:focus{outline:none;border-color:var(--orange)}
-
 .hist{display:flex;flex-wrap:wrap;gap:5px}
-.hist span{padding:3px 8px;border-radius:5px;font-size:11px;background:rgba(198,255,0,.1);border:1px solid rgba(198,255,0,.3);color:var(--lime)}
-.log{max-height:120px;overflow:auto;font-size:11px;background:#050505;border-radius:8px;padding:8px;border:1px solid #222}
+.hist span{padding:3px 8px;border-radius:5px;font-size:11px;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);color:var(--p)}
+.log{max-height:120px;overflow:auto;font-size:11px;background:#0a0a0f;border-radius:8px;padding:8px;border:1px solid #222}
 .log div{margin-bottom:2px;color:#9a9}
-.log .ok{color:var(--lime)}.log .err{color:var(--red)}.log .info{color:var(--orange)}
+.log .ok{color:#00ff88}.log .err{color:#ff6666}.log .info{color:#88aaff}.log .scan{color:#ffcc00}
+
+.alert-jouer{display:none;align-items:center;justify-content:center;gap:8px;padding:10px;background:rgba(255,0,0,.12);border:2px solid #ff3333;border-radius:10px;margin-bottom:10px;animation:jp .8s ease-in-out infinite}
+.alert-jouer.show{display:flex}
+@keyframes jp{50%{box-shadow:0 0 22px rgba(255,0,0,.45)}}
+.alert-jouer span{font-family:Orbitron,sans-serif;font-size:13px;font-weight:700;color:#ff3333;letter-spacing:2px}
 </style>
 </head>
 <body>
 <div class="matrix" id="matrix"></div>
 
+<!-- GATE : ID obligatoire -->
 <div id="gate">
   <div class="gate-box">
     <h1>X~Code●</h1>
-    <p>ID du compte de jeu requis.<br>Autorisé : <b style="color:var(--lime)">1460363481</b></p>
-    <input id="gateId" type="text" inputmode="numeric" placeholder="Account ID" autocomplete="off"/>
-    <div class="gate-err" id="gateErr"></div>
+    <p>Entrez l’ID du compte de jeu pour déverrouiller le système.<br>Vous devez être connecté sur ce compte sur le site.</p>
+    <input id="gateId" type="text" inputmode="numeric" placeholder="Account ID" autocomplete="off" />
+    <div class="err" id="gateErr"></div>
     <button id="gateBtn">Valider &amp; ouvrir</button>
   </div>
 </div>
@@ -129,61 +111,58 @@ textarea:focus,input.field:focus{outline:none;border-color:var(--orange)}
 <div class="app" id="main">
   <div class="header">
     <div class="brand">X~Code●</div>
-    <div class="tag">Thimbles · V24.22 · Static · 2B engine</div>
+    <div class="tag">Thimbles · V24.18 · ID verrouillé</div>
   </div>
-  <div class="banner" id="banner">X~Code V24.22 | ID: — | R: 0 | SCAN OFF</div>
+  <div class="banner" id="banner">X~Code V24.18 | ID: — | R: 0 | SCAN OFF</div>
 
   <div class="card">
-    <h2>Connexion</h2>
+    <h2>Connexion scan</h2>
     <div class="status">
       <span class="spin" id="spin"></span>
       <span class="dot" id="dot"></span>
-      <span id="statusText">Valide l’ID puis appuie SCAN</span>
+      <span id="statusText">Appuyez sur SCAN (soyez dans le jeu Thimbles)</span>
     </div>
-    <button class="btn btn-main" id="btnScan">SCAN — activer le moteur</button>
-    <button class="btn btn-red" id="btnStop" style="display:none">STOP</button>
-    <p class="hint">Colle un MakeAction / Scan_intim ou reçois postMessage de l’injecteur.</p>
+    <button class="btn btn-scan" id="btnScan">SCAN — connecter</button>
+    <button class="btn btn-stop" id="btnStop" style="display:none">STOP scan</button>
+    <p class="hint">Restez sur la page Thimbles du site pendant le scan. L’injecteur X~Code ou le collage MakeAction alimente les résultats.</p>
   </div>
 
   <div class="card pred">
-    <div class="pred-title">Next prédiction</div>
+    <div class="alert-jouer" id="jouerAlert"><span>CHOIX — NEXT GAME</span></div>
+    <div class="pred-title">Signal / Next prédiction</div>
     <div class="rings">
       <div class="ring"></div><div class="ring"></div><div class="ring"></div>
       <div class="pval" id="pval">—</div>
     </div>
-    <div class="plabel" id="plabel">En attente</div>
-    <div class="psub" id="psub">Moteur : fréquence + récence + Markov + paires 2B</div>
+    <div class="plabel" id="plabel">En attente du SCAN</div>
+    <div class="psub" id="psub">Après SCAN → jouez · au moment du choix appuyez NEXT GAME</div>
     <div class="cups">
       <div class="cup" data-i="0"><div class="cicon"></div><div class="cnum">0 GAUCHE</div></div>
       <div class="cup" data-i="1"><div class="cicon"></div><div class="cnum">1 CENTRE</div></div>
       <div class="cup" data-i="2"><div class="cicon"></div><div class="cnum">2 DROITE</div></div>
     </div>
-    <div class="mini" id="mini">Case — | —% | mode — | hit —</div>
-    <button class="btn btn-lime" id="btnNext" disabled style="margin-top:12px">NEXT PRÉDICTION</button>
+    <div class="mini" id="mini">Case — | —% | mode — | R:0</div>
+    <button class="btn btn-next" id="btnNext" disabled style="margin-top:12px">NEXT GAME — recevoir le signal</button>
+    <p class="hint" id="autoHint">Mode auto : si un MakeAction arrive, la prédiction se met à jour seule.</p>
   </div>
 
   <div class="card">
     <div class="stats">
       <div><div class="sv" id="sR">0</div><div class="sl">Rounds</div></div>
-      <div><div class="sv orange" id="sPct">—%</div><div class="sl">Confiance</div></div>
-      <div><div class="sv" id="sHit">—</div><div class="sl">Hit-rate</div></div>
-      <div><div class="sv red" id="sMode">—</div><div class="sl">Mode</div></div>
-    </div>
-    <div class="grid3">
-      <div class="cell"><div class="cv" id="aFreq">—</div><div class="cl">Fréquence</div></div>
-      <div class="cell"><div class="cv" id="aRec">—</div><div class="cl">Récence</div></div>
-      <div class="cell"><div class="cv" id="aMk">—</div><div class="cl">Markov</div></div>
+      <div><div class="sv" id="sPct">—%</div><div class="sl">Confiance</div></div>
+      <div><div class="sv" id="sMode">—</div><div class="sl">Mode</div></div>
+      <div><div class="sv" id="sAI">—</div><div class="sl">Account</div></div>
     </div>
   </div>
 
   <div class="card">
-    <h2>Ingérer TRC serveur</h2>
-    <textarea id="paste" placeholder='{"SB":2,"RS":{"GM":{"GFI":2,"TRC":[0,1,1]}},"AI":1460363481}'></textarea>
-    <button class="btn btn-lime" id="btnIngest" style="margin:0">INGÉRER JSON</button>
+    <h2>Coller MakeAction (optionnel)</h2>
+    <textarea id="paste" style="width:100%;min-height:70px;background:var(--in);border:1px solid rgba(0,255,136,.3);border-radius:8px;color:var(--t);font-size:11px;padding:8px;font-family:inherit;margin-bottom:8px" placeholder='Body MakeAction JSON si pas d’injecteur…'></textarea>
+    <button class="btn btn-next" id="btnPaste" style="margin:0">Ingérer JSON</button>
   </div>
 
   <div class="card">
-    <h2>Historique cases</h2>
+    <h2>Historique</h2>
     <div class="hist" id="hist"><span style="color:var(--dim);border:none;background:none">—</span></div>
   </div>
   <div class="card">
@@ -194,38 +173,35 @@ textarea:focus,input.field:focus{outline:none;border-color:var(--orange)}
 
 <script>
 (function(){
-  const ALLOWED_ID = '1460363481';
+  const ALLOWED_ID = '699630743';
 
-  function emptyMode(){
-    return {
-      rounds:0, cupHistory:[], counts:[0,0,0], pairCounts:{},
-      performance:{freq:{win:0,total:0},rec:{win:0,total:0},markov1:{win:0,total:0},pair:{win:0,total:0}},
-      hits:0, tries:0
-    };
-  }
-  const modes = {1:emptyMode(), 2:emptyMode()};
-  let accountId='—', currentMode=2, lastPrediction=null, lastConfidence=0, scanning=false;
+  // ——— V24.18 engine ———
+  const model = {
+    rounds:0, cupHistory:[],
+    modeStats:{0:[0,0,0],1:[0,0,0],2:[0,0,0]},
+    performance:{freq:{win:0,total:0},rec:{win:0,total:0},markov1:{win:0,total:0},markov2:{win:0,total:0}}
+  };
+  let accountId='—', currentMode=0, lastPrediction=null, lastConfidence=0;
+  let scanning=false, autoNext=true;
 
   try{
-    const s=JSON.parse(localStorage.getItem('xcode_static_v2422')||'null');
-    if(s&&s.modes){[1,2].forEach(m=>{ if(s.modes[m]) Object.assign(modes[m], s.modes[m]); });}
-    if(s&&s.accountId) accountId=s.accountId;
+    const s=JSON.parse(localStorage.getItem('xcode_gate_v2418')||'null');
+    if(s&&s.model) Object.assign(model,s.model);
   }catch(e){}
 
-  function M(){ if(!modes[currentMode]) modes[currentMode]=emptyMode(); return modes[currentMode]; }
-  function save(){ try{ localStorage.setItem('xcode_static_v2422', JSON.stringify({modes,accountId})); }catch(e){} }
-  function hitRate(){ const m=M(); return m.tries? m.hits/m.tries : 0; }
+  function save(){ try{ localStorage.setItem('xcode_gate_v2418',JSON.stringify({model,accountId})); }catch(e){} }
 
-  function log(msg,type){
+  function log(m,t){
     const el=document.getElementById('log');
-    const d=document.createElement('div'); d.className=type||'';
-    d.textContent='['+new Date().toLocaleTimeString()+'] '+msg; el.prepend(d);
+    const d=document.createElement('div'); d.className=t||'';
+    d.textContent='['+new Date().toLocaleTimeString()+'] '+m; el.prepend(d);
   }
   function setSpin(on){ document.getElementById('spin').classList.toggle('on',!!on); }
 
   function extractPayload(data,url){
     if(!data||typeof data!=='object') return null;
-    if((url||'').toLowerCase().includes('makebet')) return null;
+    const u=(url||'').toLowerCase();
+    if(u.includes('makebet')) return null;
     const gm=data.RS&&data.RS.GM?data.RS.GM:null;
     const trc=(gm&&Array.isArray(gm.TRC)?gm.TRC:null)||(Array.isArray(data.TRC)?data.TRC:null);
     if(!Array.isArray(trc)||trc.length<3) return null;
@@ -237,235 +213,220 @@ textarea:focus,input.field:focus{outline:none;border-color:var(--orange)}
     };
   }
 
-  function frequencyModel(){ const c=M().counts; const t=c[0]+c[1]+c[2]||1; return [c[0]/t,c[1]/t,c[2]/t]; }
-  function recencyModel(){
-    const h=M().cupHistory.slice(-40); const w=[0,0,0];
-    h.forEach((c,i)=>{ w[c]+=i+1; });
-    const t=w[0]+w[1]+w[2]||1; return [w[0]/t,w[1]/t,w[2]/t];
+  function frequencyModel(){ const s=model.modeStats[currentMode]||[0,0,0]; const t=s.reduce((a,b)=>a+b,0)||1; return s.map(c=>c/t); }
+  function recencyModel(){ const h=model.cupHistory.slice(-30); const w=[0,0,0]; h.forEach((c,i)=>w[c]+=i+1); const t=w.reduce((a,b)=>a+b,0)||1; return w.map(x=>x/t); }
+  function markovModel(){
+    const h=model.cupHistory; if(h.length<2) return [1/3,1/3,1/3];
+    const tr=[[0,0,0],[0,0,0],[0,0,0]]; for(let i=1;i<h.length;i++) tr[h[i-1]][h[i]]++;
+    const row=tr[h[h.length-1]]; const t=row.reduce((a,b)=>a+b,0)||1; return row.map(x=>x/t);
   }
-  function markov1Model(){
-    const h=M().cupHistory; if(h.length<2) return [1/3,1/3,1/3];
-    const tr=[[0,0,0],[0,0,0],[0,0,0]];
-    for(let i=1;i<h.length;i++) tr[h[i-1]][h[i]]++;
-    const row=tr[h[h.length-1]]; const t=row[0]+row[1]+row[2]||1;
-    return [row[0]/t,row[1]/t,row[2]/t];
+  function markov2Model(){
+    const h=model.cupHistory; if(h.length<3) return markovModel();
+    const key=h[h.length-2]+','+h[h.length-1]; const map={};
+    for(let i=2;i<h.length;i++){ const k=h[i-2]+','+h[i-1]; if(!map[k]) map[k]=[0,0,0]; map[k][h[i]]++; }
+    const row=map[key]||[1,1,1]; const t=row.reduce((a,b)=>a+b,0)||1; return row.map(x=>x/t);
   }
-  function pairBoost(){
-    const scores=[0,0,0]; if(currentMode!==2) return scores;
-    const pc=M().pairCounts; let total=0;
-    Object.keys(pc).forEach(k=> total+=pc[k]);
-    if(!total) return scores;
-    Object.keys(pc).forEach(k=>{
-      const parts=k.split(',').map(Number); const w=pc[k]/total;
-      parts.forEach(i=>{ scores[i]+=w; });
-    });
-    const s=scores[0]+scores[1]+scores[2]||1;
-    return [scores[0]/s,scores[1]/s,scores[2]/s];
-  }
-
   function predict(){
-    const m=M();
-    if(m.rounds<3){ lastConfidence=0.2; return Math.floor(Math.random()*3); }
-    const models={freq:frequencyModel(),rec:recencyModel(),markov1:markov1Model(),pair:pairBoost()};
+    const models={freq:frequencyModel(),rec:recencyModel(),markov1:markovModel(),markov2:markov2Model()};
     const scores=[0,0,0]; let wsum=0;
-    for(const key of Object.keys(models)){
-      if(key==='pair'&&currentMode!==2) continue;
-      const p=m.performance[key]||{win:0,total:0};
-      const acc=p.total>0?p.win/p.total:0.33;
-      let w=0.12+acc;
-      if(key==='pair'&&currentMode===2) w*=1.35;
-      if(key==='rec') w*=1.1;
-      wsum+=w;
-      models[key].forEach((v,i)=> scores[i]+=v*w);
+    for(const k of Object.keys(models)){
+      const p=model.performance[k]; const acc=p.total>0?p.win/p.total:0.33; const w=0.15+acc; wsum+=w;
+      models[k].forEach((v,i)=>scores[i]+=v*w);
     }
     const norm=scores.map(s=>s/(wsum||1));
-    const sorted=norm.slice().sort((a,b)=>b-a);
-    const gap=sorted[0]-sorted[1];
-    lastConfidence=Math.min(0.95, 0.3+sorted[0]*0.55+Math.min(m.rounds,50)*0.004+gap*0.5);
-    if(gap<0.08) lastConfidence=Math.min(lastConfidence,0.45);
     let best=0; for(let i=1;i<3;i++) if(norm[i]>norm[best]) best=i;
-
-    const f=frequencyModel(), r=recencyModel(), mk=markov1Model();
-    document.getElementById('aFreq').textContent=best+' · '+Math.round(f[best]*100)+'%';
-    document.getElementById('aRec').textContent=best+' · '+Math.round(r[best]*100)+'%';
-    document.getElementById('aMk').textContent=best+' · '+Math.round(mk[best]*100)+'%';
+    lastConfidence=Math.min(0.95,0.34+norm[best]*0.6+Math.min(model.rounds,40)*0.005);
     return best;
   }
-
   function learn(trc,gfi){
-    if(!Array.isArray(trc)||trc.length<3) return;
-    currentMode=(gfi===1||gfi===2)?gfi:(trc.filter(x=>x===1).length>=2?2:1);
-    const m=M(); m.rounds++;
+    currentMode=gfi||0; model.rounds++;
+    if(!model.modeStats[currentMode]) model.modeStats[currentMode]=[0,0,0];
     const winners=[];
-    trc.forEach((v,i)=>{ if(v===1){ m.counts[i]++; m.cupHistory.push(i); winners.push(i);} });
-    if(winners.length>=2){
-      const pair=winners.slice().sort().join(',');
-      m.pairCounts[pair]=(m.pairCounts[pair]||0)+1;
-    }
-    if(lastPrediction!==null&&winners.length){
-      m.tries++;
-      if(winners.indexOf(lastPrediction)!==-1) m.hits++;
-    }
+    trc.forEach((v,i)=>{ if(v===1){ model.modeStats[currentMode][i]++; model.cupHistory.push(i); winners.push(i);} });
     if(winners.length&&lastPrediction!==null){
-      const models={freq:frequencyModel(),rec:recencyModel(),markov1:markov1Model(),pair:pairBoost()};
-      for(const key of Object.keys(models)){
-        if(!m.performance[key]) m.performance[key]={win:0,total:0};
-        if(key==='pair'&&currentMode!==2) continue;
-        const pred=models[key].indexOf(Math.max(...models[key]));
-        m.performance[key].total++;
-        if(winners.indexOf(pred)!==-1) m.performance[key].win++;
+      const models={freq:frequencyModel(),rec:recencyModel(),markov1:markovModel(),markov2:markov2Model()};
+      for(const k of Object.keys(models)){
+        const pred=models[k].indexOf(Math.max(...models[k]));
+        model.performance[k].total++;
+        if(winners.indexOf(pred)!==-1) model.performance[k].win++;
       }
     }
-    if(m.cupHistory.length>600) m.cupHistory=m.cupHistory.slice(-600);
+    if(model.cupHistory.length>500) model.cupHistory=model.cupHistory.slice(-500);
     save();
   }
 
   function showPred(idx){
     lastPrediction=idx;
+    const pv=document.getElementById('pval');
+    pv.classList.remove('scan'); pv.textContent=idx;
     const names=['GAUCHE','CENTRE','DROITE'];
-    document.getElementById('pval').classList.remove('scan');
-    document.getElementById('pval').textContent=idx;
     document.getElementById('plabel').textContent='Case '+idx+' · '+names[idx];
-    document.getElementById('psub').textContent=(lastConfidence*100).toFixed(1)+'% · '+(currentMode===2?'2 billes':'1 bille');
+    document.getElementById('psub').textContent='Signal prêt · '+(lastConfidence*100).toFixed(1)+'% · '+(currentMode===2?'2 billes':currentMode===1?'1 bille':'mode '+currentMode);
     document.querySelectorAll('.cup').forEach(c=>{
       const i=+c.dataset.i; c.classList.remove('on','off');
       if(i===idx) c.classList.add('on'); else c.classList.add('off');
     });
+    document.getElementById('jouerAlert').classList.remove('show');
     updateUI();
   }
 
   function updateUI(extra){
-    const m=M();
     const pct=(lastConfidence*100).toFixed(1);
-    const hr=m.tries?Math.round(hitRate()*100)+'%':'—';
-    const mode=currentMode===2?'2B':'1B';
+    const mode=currentMode===2?'2 billes':currentMode===1?'1 bille':'—';
     const pred=lastPrediction===null?'—':String(lastPrediction);
-    document.getElementById('banner').textContent='X~Code V24.22 | ID: '+accountId+' | R: '+m.rounds+' | SCAN '+(scanning?'ON':'OFF');
-    document.getElementById('mini').innerHTML=
-      '<span style="color:#c6ff00">Case '+pred+'</span> · <span style="color:#c6ff00">'+pct+'%</span> · '+
-      '<span style="color:#ff6b1a">'+mode+'</span> · hit '+hr+(extra?' · '+extra:'');
-    document.getElementById('sR').textContent=m.rounds;
+    document.getElementById('banner').textContent='X~Code V24.18 | ID: '+accountId+' | R: '+model.rounds+' | SCAN '+(scanning?'ON':'OFF');
+    document.getElementById('mini').innerHTML='<span style="color:#c6ff00">Case '+pred+'</span> · <span style="color:#c6ff00">'+pct+'%</span> · <span style="color:#9cf">'+mode+'</span> · R:'+model.rounds+(extra?'<br><span style="color:#aaa;font-size:11px">'+extra+'</span>':'');
+    document.getElementById('sR').textContent=model.rounds;
     document.getElementById('sPct').textContent=pct+'%';
-    document.getElementById('sHit').textContent=hr;
     document.getElementById('sMode').textContent=mode;
+    document.getElementById('sAI').textContent=accountId;
     const h=document.getElementById('hist');
-    h.innerHTML=m.cupHistory.length
-      ? m.cupHistory.slice(-28).reverse().map(c=>'<span>'+c+'</span>').join('')
-      : '<span style="color:var(--dim);border:none;background:none">—</span>';
+    h.innerHTML=model.cupHistory.length?model.cupHistory.slice(-24).reverse().map(c=>'<span>'+c+'</span>').join(''):'<span style="color:var(--dim);border:none;background:none">—</span>';
   }
 
-  function onResult(p,src){
-    if(!scanning&&src!=='paste'&&src!=='demo'){ log('SCAN off — résultat ignoré','err'); return; }
-    if(p.ai&&String(p.ai)!==ALLOWED_ID&&String(p.ai)!==String(accountId)){
-      log('AI '+p.ai+' ≠ compte '+accountId,'err'); return;
+  function onResult(p, src){
+    if(!scanning && src!=='paste'){ log('Résultat ignoré — SCAN off','err'); return; }
+    // Vérifie compte si AI présent
+    if(p.ai && String(p.ai)!==String(accountId) && String(p.ai)!==ALLOWED_ID){
+      log('AI '+p.ai+' ≠ compte verrouillé '+accountId+' — ignoré','err');
+      return;
     }
     setSpin(true);
-    learn(p.trc,p.gfi);
+    learn(p.trc, p.gfi);
     const next=predict();
-    showPred(next);
-    document.getElementById('dot').classList.add('on');
-    document.getElementById('statusText').textContent='TRC ['+p.trc.join(',')+'] → next '+next;
-    log('Appris ['+p.trc.join(',')+'] GFI='+currentMode+' → Case '+next+' ('+src+')','ok');
-    updateUI(src);
-    setTimeout(()=>setSpin(false),800);
+    if(autoNext){
+      showPred(next);
+      log('AUTO signal → case '+next+' ('+src+') TRC['+p.trc.join(',')+']','ok');
+    } else {
+      lastPrediction=next;
+      document.getElementById('jouerAlert').classList.add('show');
+      document.getElementById('btnNext').classList.add('ready');
+      document.getElementById('plabel').textContent='Résultat reçu — appuyez NEXT GAME';
+      document.getElementById('pval').textContent='?';
+      log('Résultat stocké — appuyez NEXT GAME','scan');
+    }
+    updateUI('TRC ['+p.trc.join(',')+'] · '+src);
+    setTimeout(()=>setSpin(false),700);
   }
 
-  // GATE
+  // ——— GATE ———
   document.getElementById('gateBtn').onclick=function(){
     const id=document.getElementById('gateId').value.trim();
     const err=document.getElementById('gateErr');
     if(!id){ err.textContent='Entrez un ID'; return; }
-    if(id!==ALLOWED_ID){ err.textContent='Id non configuré.'; log('ID refusé','err'); return; }
-    accountId=id; save();
+    if(id!==ALLOWED_ID){
+      err.textContent='Id non configuré. Utilisez le compte autorisé.';
+      log('ID refusé: '+id,'err');
+      return;
+    }
+    accountId=id;
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('main').classList.add('show');
     updateUI();
-    log('Compte '+accountId+' validé','ok');
+    log('Compte '+accountId+' validé — appuyez SCAN dans le jeu','ok');
   };
   document.getElementById('gateId').addEventListener('keypress',e=>{ if(e.key==='Enter') document.getElementById('gateBtn').click(); });
 
+  // ——— SCAN ———
   document.getElementById('btnScan').onclick=function(){
-    scanning=true; this.disabled=true;
+    scanning=true;
+    this.disabled=true;
     document.getElementById('btnStop').style.display='block';
     document.getElementById('btnNext').disabled=false;
-    document.getElementById('dot').classList.add('on');
-    document.getElementById('statusText').textContent='SCAN ON — moteur actif';
-    updateUI(); log('SCAN ON','info');
+    document.getElementById('dot').className='dot on';
+    document.getElementById('statusText').textContent='SCAN actif — restez dans Thimbles sur le site';
+    document.getElementById('plabel').textContent='Scan connecté · jouez une manche';
+    document.getElementById('psub').textContent='Au moment du choix : NEXT GAME (ou auto si MakeAction reçu)';
+    updateUI();
+    log('SCAN ON — écoute MakeAction / postMessage injecteur','scan');
   };
   document.getElementById('btnStop').onclick=function(){
     scanning=false;
     document.getElementById('btnScan').disabled=false;
     this.style.display='none';
     document.getElementById('btnNext').disabled=true;
-    document.getElementById('dot').classList.remove('on');
-    document.getElementById('statusText').textContent='SCAN OFF';
-    updateUI(); log('SCAN OFF','info');
+    document.getElementById('btnNext').classList.remove('ready');
+    document.getElementById('dot').className='dot';
+    document.getElementById('statusText').textContent='SCAN arrêté';
+    document.getElementById('jouerAlert').classList.remove('show');
+    updateUI();
+    log('SCAN OFF','info');
   };
 
+  // ——— NEXT GAME ———
   document.getElementById('btnNext').onclick=function(){
-    if(!scanning){ log('Active SCAN','err'); return; }
-    if(M().rounds===0){ log('Ingere d’abord des TRC','err'); return; }
+    if(!scanning){ log('Activez SCAN d’abord','err'); return; }
     setSpin(true);
     document.getElementById('pval').classList.add('scan');
     document.getElementById('pval').textContent='…';
+    document.getElementById('jouerAlert').classList.remove('show');
+    this.classList.remove('ready');
     setTimeout(function(){
-      showPred(predict());
-      log('Next forcée → '+lastPrediction,'ok');
+      if(model.rounds===0){
+        // pas encore d’historique : signal neutre / attente data
+        document.getElementById('pval').classList.remove('scan');
+        document.getElementById('pval').textContent='—';
+        document.getElementById('plabel').textContent='Pas encore de MakeAction — rejouez / collez JSON';
+        log('NEXT sans historique serveur','err');
+        setSpin(false);
+        return;
+      }
+      const idx=predict();
+      showPred(idx);
+      log('NEXT GAME → signal case '+idx,'ok');
       setSpin(false);
-    },400);
+    },450);
   };
 
-  document.getElementById('btnIngest').onclick=function(){
+  // Paste MakeAction
+  document.getElementById('btnPaste').onclick=function(){
     const raw=document.getElementById('paste').value.trim();
     if(!raw){ log('Colle un JSON','err'); return; }
     try{
       const obj=JSON.parse(raw);
       if(Array.isArray(obj.requests)){
-        let n=0; const was=scanning; scanning=true;
+        let n=0;
         obj.requests.forEach(r=>{
           let b=r.body; if(typeof b==='string') try{b=JSON.parse(b);}catch(e){return;}
           const p=extractPayload(b,r.url||'makeaction');
-          if(p){ onResult(p,'scan'); n++; }
+          if(p){ onResult(p,'scan-json'); n++; }
         });
-        scanning=was||scanning;
-        if(!n) log('Aucun MakeAction','err');
+        if(!n) log('Aucun MakeAction dans le scan','err');
         return;
       }
       const p=extractPayload(obj,'makeaction');
-      if(!p){ log('Pas de TRC','err'); return; }
+      if(!p){ log('Pas de TRC MakeAction','err'); return; }
+      // force scan path for paste
       const was=scanning; scanning=true; onResult(p,'paste'); scanning=was||scanning;
     }catch(e){ log('JSON invalide','err'); }
   };
 
+  // Injector bridge — auto
   window.addEventListener('message',function(ev){
     const d=ev.data; if(!d) return;
-    if(d.type==='KH_THIMBLES_RESULT'&&Array.isArray(d.trc)){
-      onResult({trc:d.trc,gfi:d.gfi||d.mode||0,ai:d.ai,cf:d.cf,sw:d.sw}, d.source||'injector');
+    if(d.type==='KH_THIMBLES_RESULT' && Array.isArray(d.trc)){
+      onResult({trc:d.trc,gfi:d.gfi||0,ai:d.ai,cf:d.cf,sw:d.sw}, d.source||'injector');
     }
-    if(d.type==='XCODE_RELAY'&&d.payload) window.postMessage(d.payload,'*');
+    if(d.type==='KH_THIMBLES_ACCOUNT' && d.id){
+      if(String(d.id)===ALLOWED_ID || String(d.id)===String(accountId)){
+        log('Compte jeu détecté live: '+d.id,'ok');
+      }
+    }
   });
 
   // Matrix
   (function(){
-    const box=document.getElementById('matrix');
-    const c=document.createElement('canvas'); box.appendChild(c);
+    const box=document.getElementById('matrix'); const c=document.createElement('canvas'); box.appendChild(c);
     const ctx=c.getContext('2d'); let w,h,cols,drops;
-    function rz(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(1);}
-    rz(); addEventListener('resize',rz);
-    const ch='01X~Code894アイウエ';
+    function rz(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(1);} rz(); addEventListener('resize',rz);
+    const ch='01アイウエX~Code894';
     setInterval(function(){
-      ctx.fillStyle='rgba(5,5,5,.08)'; ctx.fillRect(0,0,w,h);
-      ctx.fillStyle='#c6ff00'; ctx.font='13px monospace';
-      for(let i=0;i<drops.length;i++){
-        ctx.fillStyle=i%7===0?'#ff6b1a':(i%5===0?'#ff2d2d':'#c6ff00');
-        ctx.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,drops[i]*16);
-        if(drops[i]*16>h&&Math.random()>0.975) drops[i]=0;
-        drops[i]++;
-      }
+      ctx.fillStyle='rgba(0,0,0,.07)'; ctx.fillRect(0,0,w,h); ctx.fillStyle='#0f0'; ctx.font='14px monospace';
+      for(let i=0;i<drops.length;i++){ ctx.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,drops[i]*16); if(drops[i]*16>h&&Math.random()>0.975) drops[i]=0; drops[i]++; }
     },50);
   })();
 
-  log('Static V24.22 — thème noir/orange/rouge/citron','ok');
+  log('Système verrouillé — entrez ID compte jeu','info');
 })();
 </script>
 </body>
